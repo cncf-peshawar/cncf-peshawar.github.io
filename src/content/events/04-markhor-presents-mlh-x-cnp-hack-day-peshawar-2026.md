@@ -4,7 +4,7 @@ date: "2026-11-30"
 time: "10:19 AM - 10:19 PM PKT"
 venue: "Fast NUCES Peshawar, Industrial Estate Road, Peshawar City Tehsil, KP"
 location: "Peshawar, KPK, Pakistan"
-status: "upcoming"
+status: "completed"
 capacity: 500
 rsvpUrl: "https://ocgroups.dev/cncf/group/6vwk2n4/event/fpsf8pw"
 speakers:
@@ -34,4 +34,3 @@ MLH x CNP Hack Day Peshawar 2026 📅 Saturday, 21 November 2026 🕙 10:00 AM t
 - **Venue**: Fast NUCES Peshawar, Industrial Estate Road, Peshawar City Tehsil, KP, Peshawar, KPK, Pakistan
 - **Registration**: 100% Free (General Admission)
 - **Official Platforms**: [Open Community Groups (OCG)](https://ocgroups.dev/cncf/group/6vwk2n4/event/fpsf8pw)
-
