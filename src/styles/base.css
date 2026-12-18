@@ -148,10 +148,10 @@ button {
 }
 
 /* -------------------------------------------------------------------------- */
-/* T-STYLE-1: RATIFIED INTERACTIVE AFFORDANCES & LINK HIGHLIGHT UTILITY        */
+/* INTERACTIVE AFFORDANCES AND LINK HIGHLIGHTS                                  */
 /* -------------------------------------------------------------------------- */
 
-/* Ratified link highlight utility & bare text links inside main */
+/* Link highlight utility and main content links */
 .link-highlight,
 .past-link,
 .sponsor-link,
@@ -208,7 +208,7 @@ main .post-card__title a:focus-visible {
   outline-offset: 3px;
 }
 
-/* Ratified card hover physics per md-motion-spec */
+/* Shared card hover behavior */
 .tier-card {
   box-shadow: var(--shadow-hard-sm, -4px 4px 0px 0px var(--color-charcoal-ink));
   transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
@@ -244,21 +244,7 @@ main .post-card__title a:focus-visible {
   }
 }
 
-/* Third-party overlay interactive target size floor (WCAG 2.5.8 / Lighthouse) */
-.reticle-carousel-dot {
-  min-width: 24px !important;
-  min-height: 24px !important;
-}
-
-.reticle-promo-link {
-  min-height: 44px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-}
-
-/* -------------------------------------------------------------------------- */
-/* GLOBAL BUTTON PRIMITIVES & MOTHERDUCK TACTILE HOVER COLOR PHYSICS          */
-/* -------------------------------------------------------------------------- */
+/* Shared button styles and hover states. */
 .btn,
 a.btn,
 button.btn {

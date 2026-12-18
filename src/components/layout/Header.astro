@@ -14,12 +14,7 @@ const { currentPath = Astro.url.pathname } = Astro.props;
   <div class="header-inner">
     <!-- Brand Logo -->
     <a href={`${base}/`} class="brand-logo" aria-label="CNCF Peshawar PK Home">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="var(--color-charcoal-ink)" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M12 22V12" stroke="var(--color-charcoal-ink)" stroke-width="2"/>
-        <path d="M22 7L12 12L2 7" stroke="var(--color-charcoal-ink)" stroke-width="2"/>
-        <circle cx="12" cy="12" r="3" fill="var(--color-sky-crayon)"/>
-      </svg>
+      <img src={`${base}/images/logo-mark-small.webp`} alt="" width="24" height="24" class="brand-mark" />
       <span class="brand-title">CNCF Peshawar</span>
       <span class="brand-badge" aria-hidden="true">PK</span>
     </a>
@@ -94,6 +89,10 @@ const { currentPath = Astro.url.pathname } = Astro.props;
     outline-offset: 3px;
   }
 
+  .brand-mark {
+    flex: none;
+  }
+
   .brand-title {
     font-family: var(--font-mono);
     font-weight: 700;
@@ -140,7 +139,7 @@ const { currentPath = Astro.url.pathname } = Astro.props;
     min-height: 44px;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 1200px) {
     .header-action-cta {
       display: none; /* Shown inside Nav on desktop */
     }
@@ -172,7 +171,7 @@ const { currentPath = Astro.url.pathname } = Astro.props;
     transition: transform var(--transition-fast, 0.1s ease), box-shadow var(--transition-fast, 0.1s ease);
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 1200px) {
     .mobile-nav-toggle {
       display: none;
     }

@@ -28,7 +28,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="page-hero">
     <div class="page-hero-inner">
       <div class="page-hero-eyebrow" data-hero-eyebrow>
-        <Badge variant="canary">00 // SCHEDULE</Badge>
+        <Badge variant="canary">SCHEDULE</Badge>
         <span class="hero-eyebrow-text">COMMUNITY GATHERINGS</span>
       </div>
       <h1 class="page-hero-title">Events & Technical Labs.</h1>
@@ -45,7 +45,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <!-- Upcoming Featured Event -->
   <section class="section-wrap upcoming-section" id="upcoming" data-reveal>
     <div class="section-header-box">
-      <span class="section-eyebrow">01 // UPCOMING</span>
+      <span class="section-eyebrow">01 — UPCOMING</span>
       <h2 class="section-headline">{upcomingEvents.length ? `Next ${nextEventIsVirtual ? 'Online' : 'In-Person'} Meetup.` : 'Upcoming Meetups.'}</h2>
       <p class="section-subtext">
         {upcomingEvents.length ? (nextEventIsVirtual ? 'Join the next virtual gathering from wherever you are.' : 'RSVP early to reserve your place at the venue.') : 'New meetups are on the way — catch up on past events below.'}
@@ -63,7 +63,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     ) : (
       <div class="empty-upcoming-card" data-reveal>
         <div class="empty-badge-row">
-          <Badge variant="charcoal">NOTICE // SCHEDULE IN PROGRESS</Badge>
+          <Badge variant="charcoal">NOTICE — SCHEDULE IN PROGRESS</Badge>
           <span class="empty-status">COMMUNITY GATHERINGS</span>
         </div>
         <h3 class="empty-title">No Upcoming Meetups Currently Scheduled</h3>
@@ -79,9 +79,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </section>
 
   <!-- Past Meetup Archive Grid -->
-  <section class="section-wrap archive-section" id="archive" data-reveal>
-    <div class="section-header-box">
-      <span class="section-eyebrow">02 // ARCHIVE</span>
+  <section class="section-wrap archive-section" id="archive">
+    <div class="section-header-box" data-reveal>
+      <span class="section-eyebrow">02 — ARCHIVE</span>
       <h2 class="section-headline">Past Meetup Archives.</h2>
       <p class="section-subtext">
         Explore slide decks, video recordings, code repositories, and summaries from our previous sessions.
@@ -132,7 +132,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     padding-bottom: var(--spacing-80);
     padding-inline: var(--spacing-32);
     background-color: var(--color-cream-paper);
-    border-bottom: var(--border-width, 2px) solid var(--color-charcoal-ink);
     position: relative;
     width: 100%;
     box-sizing: border-box;
@@ -220,7 +219,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   .upcoming-section {
     background-color: var(--color-chalk-gray);
-    border-bottom: var(--border-width, 2px) solid var(--color-charcoal-ink);
     max-width: 100%;
     padding-inline: max(clamp(16px, 4vw, 32px), calc((100% - var(--container-max, 1200px)) / 2));
   }
@@ -231,17 +229,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   .section-header-box {
     margin-bottom: clamp(24px, 4vw, 36px);
-  }
-
-  .section-eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-caption, 0.75rem);
-    font-weight: var(--font-weight-bold, 700);
-    color: var(--color-text-muted);
-    letter-spacing: var(--letter-spacing-wide, 0.06em);
-    text-transform: uppercase;
-    margin-bottom: var(--spacing-6, 6px);
-    display: block;
   }
 
   .section-headline {

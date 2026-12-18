@@ -22,7 +22,7 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
       <div class="page-hero-layout">
         <div class="page-hero-content">
           <div class="page-hero-eyebrow" data-hero-eyebrow>
-            <Badge variant="mint" pulse={true}>00 // CALL FOR PROPOSALS</Badge>
+            <Badge variant="mint" pulse={true}>CALL FOR PROPOSALS</Badge>
             <span class="hero-eyebrow-text">COMMUNITY STAGE</span>
           </div>
           <h1 class="page-hero-title">Share Your Knowledge.<br />Inspire Peshawar's Builders.</h1>
@@ -60,7 +60,7 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
   <!-- Talk Formats Section -->
   <section class="section-wrap formats-section" id="formats" data-reveal>
     <div class="section-header-box">
-      <span class="section-eyebrow">01 // TALK FORMATS</span>
+      <span class="section-eyebrow">01 — TALK FORMATS</span>
       <h2 class="section-headline">Session Formats We Host.</h2>
       <p class="section-subtext">
         Choose the session structure that matches your topic depth and comfort level.
@@ -127,7 +127,7 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
   <!-- Speaker Support Steps -->
   <section class="section-wrap support-section" id="support" data-reveal>
     <div class="section-header-box">
-      <span class="section-eyebrow">02 // SPEAKER SUPPORT</span>
+      <span class="section-eyebrow">02 — SPEAKER SUPPORT</span>
       <h2 class="section-headline">First-Time Speaker? We Have Your Back.</h2>
       <p class="section-subtext">
         Public speaking in front of technical peers can feel intimidating. Our organizers provide 1-on-1 mentorship to ensure your talk succeeds.
@@ -174,7 +174,7 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
   {allSpeakers.length > 0 && (
     <section class="section-wrap speakers-section" id="speakers" data-reveal>
       <div class="section-header-box">
-        <span class="section-eyebrow">03 // PAST & UPCOMING SPEAKERS</span>
+        <span class="section-eyebrow">03 — PAST & UPCOMING SPEAKERS</span>
         <h2 class="section-headline">Community Voices.</h2>
         <p class="section-subtext">
           Meet the engineers and practitioners who share their knowledge with Cloud Native Peshawar.
@@ -220,7 +220,6 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
     padding-bottom: var(--spacing-80);
     padding-inline: var(--spacing-32);
     background-color: var(--color-cream-paper);
-    border-bottom: var(--border-width, 2px) solid var(--color-charcoal-ink);
     position: relative;
     width: 100%;
     box-sizing: border-box;
@@ -340,38 +339,24 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
 
   .formats-section {
     background-color: var(--color-cream-paper);
-    border-bottom: var(--border-width, 2px) solid var(--color-charcoal-ink);
     max-width: 100%;
     padding-inline: max(clamp(16px, 4vw, 32px), calc((100% - var(--container-max, 1200px)) / 2));
   }
 
   .support-section {
     background-color: var(--color-chalk-gray);
-    border-bottom: var(--border-width, 2px) solid var(--color-charcoal-ink);
     max-width: 100%;
     padding-inline: max(clamp(16px, 4vw, 32px), calc((100% - var(--container-max, 1200px)) / 2));
   }
 
   .speakers-section {
     background-color: var(--color-cream-paper);
-    border-bottom: var(--border-width, 2px) solid var(--color-charcoal-ink);
     max-width: 100%;
     padding-inline: max(clamp(16px, 4vw, 32px), calc((100% - var(--container-max, 1200px)) / 2));
   }
 
   .section-header-box {
     margin-bottom: clamp(24px, 4vw, 36px);
-  }
-
-  .section-eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-caption, 0.75rem);
-    font-weight: var(--font-weight-bold, 700);
-    color: var(--color-text-muted);
-    letter-spacing: var(--letter-spacing-wide, 0.06em);
-    text-transform: uppercase;
-    margin-bottom: var(--spacing-6, 6px);
-    display: block;
   }
 
   .section-headline {
@@ -412,6 +397,17 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .format-card {
+      transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+    }
+
+    .format-card:hover {
+      transform: translate(3px, -3px);
+      box-shadow: var(--shadow-hard);
+    }
   }
 
   .format-card__badge-wrap {
@@ -513,7 +509,7 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
   }
 
   .support-num--orange {
-    color: var(--color-duck-bill-orange);
+    color: var(--color-warm-orange);
   }
 
   .support-title {

@@ -1,4 +1,4 @@
-/* Sources: DESIGN.md §Typography, CONTRACT.md §4.4, tokens.css */
+/* Shared prose styles and readability tokens. */
 /* CMS prose styling for rendered markdown (/events/[slug], /blog/[slug], /code-of-conduct) */
 /* Article measure applied via .prose--article modifier (max-width: 720px) */
 
@@ -243,8 +243,8 @@
 }
 
 .prose caption {
-  /* Muted text MUST use var(--color-text-muted) per §4.4 #1 */
-  /* Minimum readable text floor is 12px per §4.4 #4 */
+  /* Use the accessible muted text color. */
+  /* Keep small text at or above 12px. */
   caption-side: top;
   text-align: left;
   font-family: var(--font-mono);
@@ -293,8 +293,8 @@
 }
 
 .prose figcaption {
-  /* Muted text MUST use var(--color-text-muted) per §4.4 #1 */
-  /* Minimum readable text floor is 12px per §4.4 #4 */
+  /* Use the accessible muted text color. */
+  /* Keep small text at or above 12px. */
   font-family: var(--font-mono);
   font-size: var(--text-caption);
   color: var(--color-text-muted);
@@ -302,14 +302,14 @@
 }
 
 .prose small {
-  /* Muted text MUST use var(--color-text-muted) per §4.4 #1 */
-  /* Minimum readable text floor is 12px per §4.4 #4 */
+  /* Use the accessible muted text color. */
+  /* Keep small text at or above 12px. */
   font-size: var(--text-caption);
   color: var(--color-text-muted);
 }
 
 /* -------------------------------------------------------------------------- */
-/* T-3.4 BLOG & PROSE ADD-ONLY EXTENSIONS (Justified Per Element)              */
+/* BLOG AND PROSE EXTENSIONS                                                    */
 /* -------------------------------------------------------------------------- */
 
 /* Measure centering: centers the 720px article measure in container */
