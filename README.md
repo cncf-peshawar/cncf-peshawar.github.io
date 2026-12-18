@@ -9,6 +9,7 @@
 The official website, speaker hub, sponsorship prospectus, and content management portal for **Cloud Native Peshawar**—the official Cloud Native Computing Foundation (CNCF) community group in Khyber Pakhtunkhwa, Pakistan.
 
 - **Official Chapter on Open Community Groups**: [https://ocgroups.dev/cncf/group/6vwk2n4](https://ocgroups.dev/cncf/group/6vwk2n4)
+- **Live Website**: [https://cncf-peshawar.github.io](https://cncf-peshawar.github.io)
 - **Inaugural Event (CNCF Genesis)**: [https://ocgroups.dev/cncf/group/6vwk2n4/event/z7sb6wa](https://ocgroups.dev/cncf/group/6vwk2n4/event/z7sb6wa) · [Luma Event](https://luma.com/shufbsm5)
 
 ---

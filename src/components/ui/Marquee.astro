@@ -25,8 +25,8 @@ const {
   ...rest
 } = Astro.props;
 
-const textSequence = items.join(` ${separator} `) + ` ${separator} `;
-const repeatedSequence = Array(4).fill(textSequence).join('');
+const itemSequence = items.join(` ${separator} `);
+const repeatedSequence = Array(3).fill(itemSequence).join(` ${separator} `);
 ---
 
 <div
@@ -37,16 +37,16 @@ const repeatedSequence = Array(4).fill(textSequence).join('');
   style={`--marquee-speed: ${speed};`}
   {...rest}
 >
-  <div class="marquee__track" tabindex="0" aria-label="Scrolling announcements banner">
-    <div class="marquee__content">
-      <slot>
-        <span class="marquee__text">{repeatedSequence}</span>
-      </slot>
-    </div>
-    <div class="marquee__content" aria-hidden="true">
-      <slot>
-        <span class="marquee__text">{repeatedSequence}</span>
-      </slot>
+  <div class="marquee__viewport" role="group" tabindex="0" aria-label={itemSequence}>
+    <div class="marquee__track" aria-hidden="true">
+      <div class="marquee__content">
+        <span class="marquee__text">{itemSequence}</span>
+        <span class="marquee__text marquee__repeat">{separator} {repeatedSequence} {separator}</span>
+      </div>
+      <div class="marquee__content marquee__repeat">
+        <span class="marquee__text">{itemSequence}</span>
+        <span class="marquee__text">{separator} {repeatedSequence} {separator}</span>
+      </div>
     </div>
   </div>
 
@@ -65,11 +65,18 @@ const repeatedSequence = Array(4).fill(textSequence).join('');
 </div>
 
 <script>
+  const visibility = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      entry.target.toggleAttribute('data-in-view', entry.isIntersecting);
+    }
+  });
+
   function initMarquees() {
     document.querySelectorAll<HTMLElement>('.marquee').forEach((marquee) => {
       const btn = marquee.querySelector<HTMLButtonElement>('.marquee__pause-btn');
       if (!btn || btn.dataset.bound === 'true') return;
       btn.dataset.bound = 'true';
+      visibility.observe(marquee);
 
       const icon = btn.querySelector('.marquee__pause-icon');
       const textSpan = btn.querySelector('.marquee__pause-text');
@@ -106,26 +113,38 @@ const repeatedSequence = Array(4).fill(textSequence).join('');
     width: 100%;
     background-color: var(--color-canary-banner);
     border: none;
-    padding: var(--spacing-12, 12px) 0;
+    padding: 8px clamp(10px, 2vw, 20px);
+    gap: 12px;
     position: relative;
-    overflow: hidden;
-    white-space: nowrap;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     box-sizing: border-box;
+  }
+
+  .marquee__viewport {
+    overflow: hidden;
   }
 
   .marquee__track {
     display: inline-flex;
     width: max-content;
-    will-change: transform;
-    animation: marquee-scroll var(--marquee-speed, 28s) linear infinite;
+    white-space: nowrap;
+    animation: marquee-scroll var(--marquee-speed, 28s) linear infinite paused;
   }
 
-  .marquee:hover .marquee__track,
-  .marquee:focus-within .marquee__track,
-  .marquee[data-paused="true"] .marquee__track {
+  .marquee[data-in-view]:not([data-paused="true"]) .marquee__track {
+    animation-play-state: running;
+  }
+
+  .marquee[data-in-view] .marquee__viewport:focus-within .marquee__track {
     animation-play-state: paused;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .marquee[data-in-view] .marquee__viewport:hover .marquee__track {
+      animation-play-state: paused;
+    }
   }
 
   .marquee__content {
@@ -136,13 +155,13 @@ const repeatedSequence = Array(4).fill(textSequence).join('');
 
   .marquee__text {
     font-family: var(--font-mono);
-    font-size: var(--font-size-subheading, 1.125rem);
+    font-size: clamp(0.875rem, 2vw, 1.125rem);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-charcoal-ink);
     line-height: 1;
-    padding-right: var(--spacing-32, 32px);
+    padding-right: 1.25rem;
   }
 
   @media (min-width: 768px) {
@@ -152,11 +171,6 @@ const repeatedSequence = Array(4).fill(textSequence).join('');
   }
 
   .marquee__pause-btn {
-    position: absolute;
-    right: var(--spacing-16, 16px);
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
     background: var(--color-frost-white);
     color: var(--color-charcoal-ink);
     border: var(--border-width, 2px) solid var(--color-charcoal-ink);
@@ -179,7 +193,6 @@ const repeatedSequence = Array(4).fill(textSequence).join('');
   }
 
   .marquee__pause-btn:hover {
-    transform: translateY(-50%) translate(-1px, 1px);
     box-shadow: -1px 1px 0px 0px var(--color-charcoal-ink);
   }
 
@@ -203,10 +216,24 @@ const repeatedSequence = Array(4).fill(textSequence).join('');
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .marquee__track {
-      animation: none !important;
+    .marquee {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 12px;
     }
 
+    .marquee__track {
+      animation: none !important;
+      width: auto;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .marquee__text {
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    .marquee__repeat,
     .marquee__pause-btn {
       display: none;
     }

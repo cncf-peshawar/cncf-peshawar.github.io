@@ -1,0 +1,162 @@
+---
+// Artwork and default colors from Vengeance UI's Light Lines registry item.
+// https://github.com/Ashutoshx7/VengeanceUI/blob/main/public/r/light-lines.json
+// See LightLines.LICENSE for the upstream MIT notice.
+const width = 1920;
+const height = 1080;
+
+const streaks = [
+  { x: 615, width: 4.5, duration: 12, delay: -6.47, direction: 'reverse',
+    path: 'M619.5,298.4H615v19.5h4.5V298.4z M619.5,674.8H615v9.8h4.5V674.8z M619.5,135.1H615v5.6h4.5V135.1z M619.5,55.5H615v68.7h4.5V55.5z' },
+  { x: 1253.6, width: 4.5, duration: 19, delay: -5.86, direction: 'reverse',
+    path: 'M1258.2,531.9h-4.5v8.1h4.5V531.9z M1258.2,497.9h-4.5v17.9h4.5V497.9z M1258.2,0h-4.5v25.3h4.5V0z M1258.2,252.2h-4.5v42.4h4.5V252.2z' },
+  { x: 873.3, width: 1.8, duration: 9, delay: -5.2, direction: 'reverse',
+    path: 'M875.1,123.8h-1.8v4h1.8V123.8z M875.1,289.4h-1.8v24.1h1.8V289.4z M875.1,0h-1.8v31.4h1.8V0z M875.1,50.2h-1.8v11.5h1.8V50.2z' },
+  { x: 1100, width: 1.8, duration: 22, delay: -7.63, direction: 'normal',
+    path: 'M1101.8,983.8h-1.8v8.2h1.8V983.8z M1101.8,1075.9h-1.8v4.1h1.8V1075.9z M1101.8,873.7h-1.8v4.2h1.8V873.7z M1101.8,851h-1.8v18.2h1.8V851z' },
+  { x: 684.6, width: 1.8, duration: 14, delay: -8.63, direction: 'normal',
+    path: 'M686.4,822.7h-1.8v3.8h1.8V822.7z M686.4,928.4h-1.8v23h1.8V928.4z M686.4,1043.8h-1.8v36.2h1.8V1043.8z' },
+  { x: 1547.1, width: 4.5, duration: 25, delay: -9.63, direction: 'normal',
+    path: 'M1551.6,860.9h-4.4v-34.1h4.4V860.9z M1551.6,533.5h-4.4v-13.9h4.4V533.5z M1551.6,1080h-4.4v-89.1h4.4V1080z' },
+  { x: 1310.2, width: 0.9, duration: 17, delay: -11.13, direction: 'normal',
+    path: 'M1311.1,707.7h-0.9V698h0.9V707.7z M1311.1,436.8h-0.9v-58.9h0.9V436.8z M1311.1,140.7h-0.9V48h0.9V140.7z' },
+  { x: 124.2, width: 0.9, duration: 11, delay: -4.66, direction: 'normal',
+    path: 'M125.1,514.5h-0.9v-9.7h0.9V514.5z M125.1,243.6h-0.9v-58.9h0.9V243.6z' },
+  { x: 300.8, width: 4.6, duration: 28, delay: -19.41, direction: 'reverse',
+    path: 'M305.4,806.7h-4.6v-42.5h4.6V806.7z M305.4,398.5h-4.6v-17.3h4.6V398.5z M305.4,1080h-4.6V968.8h4.6V1080z' },
+  { x: 1818.4, width: 4.5, duration: 13, delay: -6.01, direction: 'reverse',
+    path: 'M1822.9,170.7h-4.5v13.7h4.5V170.7z M1822.9,435.1h-4.5v6.8h4.5V435.1z M1822.9,55.9h-4.5v4h4.5V55.9z M1822.9,0h-4.5v48.3h4.5V0z' },
+  { x: 1666.4, width: 0.9, duration: 23, delay: -16.83, direction: 'normal',
+    path: 'M1666.4,331.5h0.9v9.7h-0.9V331.5z M1666.4,602.4h0.9v58.9h-0.9V602.4z M1666.4,898.5h0.9v92.7h-0.9V898.5z' },
+  { x: 1618.6, width: 1.8, duration: 16, delay: -8.01, direction: 'normal',
+    path: 'M1620.4,200.7h-1.8v6.4h1.8V200.7z M1620.4,469.1h-1.8v39h1.8V469.1z M1620.4,0h-1.8v51h1.8V0z M1620.4,81.3h-1.8V100h1.8V81.3z' },
+  { x: 70.3, width: 4.5, duration: 9, delay: -2.43, direction: 'normal',
+    path: 'M74.8,201h-4.5v16.2h4.5V201z M74.8,512.3h-4.5v8.1h4.5V512.3z M74.8,65.8h-4.5v4.6h4.5V65.8z M74.8,0h-4.5v56.8h4.5V0z' },
+  { x: 1369.4, width: 1.8, duration: 27, delay: -14.56, direction: 'normal',
+    path: 'M1371.2,655.3h-1.8v6.3h1.8V655.3z M1371.2,829.7h-1.8v37.9h1.8V829.7z M1371.2,1020.3h-1.8v59.7h1.8V1020.3z' },
+  { x: 1233.4, width: 0.9, duration: 21, delay: -6.48, direction: 'normal',
+    path: 'M1234.3,898.1h-0.9v-4.9h0.9V898.1z M1234.3,762.5h-0.9v-29.5h0.9V762.5z M1234.3,614.4h-0.9v-46.4h0.9V614.4z' },
+  { x: 455.9, width: 1.8, duration: 29, delay: -16.75, direction: 'normal',
+    path: 'M457.7,1010.8h-1.8v-18.1h1.8V1010.8z M457.7,507.5h-1.8V398h1.8V507.5z' },
+  { x: 328.7, width: 1.8, duration: 15, delay: -5.2, direction: 'reverse',
+    path: 'M330.5,170.7h-1.8v13.7h1.8V170.7z M330.5,435.1h-1.8v6.8h1.8V435.1z M330.5,55.9h-1.8v4h1.8V55.9z M330.5,0h-1.8v48.3h1.8V0z' },
+];
+---
+
+<div class="home-light-lines" aria-hidden="true">
+  <div class="light-lines-viewport">
+    <div class="light-lines-art">
+      <svg class="light-lines-tracks" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" focusable="false">
+        {streaks.map(({ x, width }) => <rect x={x} width={width} height={height} />)}
+      </svg>
+      {streaks.map((streak) => (
+        <svg
+          class="light-lines-streak"
+          viewBox={`${streak.x} 0 ${streak.width} ${height}`}
+          preserveAspectRatio="none"
+          focusable="false"
+          style={{
+            insetInlineStart: `${(streak.x / width) * 100}%`,
+            width: `${(streak.width / width) * 100}%`,
+            '--duration': `${streak.duration}s`,
+            '--delay': `${streak.delay}s`,
+            '--direction': streak.direction,
+          }}
+        >
+          <path d={streak.path} />
+        </svg>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const background = document.querySelector<HTMLElement>('.home-light-lines');
+  const viewport = background?.querySelector('.light-lines-viewport');
+  const control = document.querySelector<HTMLButtonElement>('.light-lines-control');
+
+  if (background && viewport && control) {
+    control.hidden = false;
+    control.addEventListener('click', () => {
+      const paused = background.toggleAttribute('data-paused');
+      control.setAttribute('aria-pressed', String(paused));
+      control.setAttribute('aria-label', paused ? 'Resume background animation' : 'Pause background animation');
+    });
+
+    const observer = new IntersectionObserver(([entry]) => {
+      background.toggleAttribute('data-in-view', entry.isIntersecting);
+    });
+    observer.observe(viewport);
+
+    const footer = document.querySelector('body > footer');
+    if (footer) {
+      const footerObserver = new IntersectionObserver(([entry]) => {
+        control.hidden = entry.isIntersecting;
+      });
+      footerObserver.observe(footer);
+    }
+  }
+</script>
+
+<style>
+  .home-light-lines {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .light-lines-viewport {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100vh;
+    block-size: 100lvh;
+    overflow: clip;
+    background: transparent;
+  }
+
+  .light-lines-art {
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: max(100%, 760px);
+    transform: translateX(-50%);
+    fill: white;
+  }
+
+  .light-lines-tracks {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+  }
+
+  .light-lines-streak {
+    position: absolute;
+    inset-block-start: 0;
+    height: 100%;
+    overflow: visible;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 767px) and (pointer: coarse) {
+    .light-lines-streak:nth-of-type(even) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .light-lines-streak {
+      animation: light-lines-travel var(--duration) linear var(--delay) infinite var(--direction) paused;
+    }
+
+    .home-light-lines[data-in-view]:not([data-paused]) .light-lines-streak {
+      animation-play-state: running;
+    }
+  }
+
+  @keyframes light-lines-travel {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(100%); }
+  }
+</style>

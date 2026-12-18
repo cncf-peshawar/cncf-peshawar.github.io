@@ -26,7 +26,6 @@ const {
 
 <div
   class:list={['mascot-root', className]}
-  aria-hidden="true"
   data-mascot-root
   data-directions={directions}
   data-reactions={reactions}
@@ -38,14 +37,8 @@ const {
     </div>
   )}
 
-  <div class="mascot-bob">
-    <button
-      type="button"
-      class="mascot-btn"
-      tabindex="-1"
-      aria-hidden="true"
-      data-mascot-btn
-    >
+  <button type="button" class="mascot-btn" aria-label="Play with the penguin" data-mascot-btn>
+    <span class="mascot-bob" aria-hidden="true">
       <span class="mascot-squash" data-mascot-squash>
         <span
           class="mascot-layer mascot-layer-directions"
@@ -58,8 +51,8 @@ const {
           data-layer-reactions
         ></span>
       </span>
-    </button>
-  </div>
+    </span>
+  </button>
 </div>
 
 <style>
@@ -117,9 +110,15 @@ const {
   }
 
   .mascot-bob {
+    display: block;
     width: 100%;
     height: 100%;
     animation: mascot-idle-bob 2.2s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+
+  .mascot-root[data-in-view] .mascot-bob {
+    animation-play-state: running;
   }
 
   @keyframes mascot-idle-bob {
@@ -142,8 +141,14 @@ const {
     background: transparent;
     appearance: none;
     cursor: pointer;
-    outline: none;
     pointer-events: auto;
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mascot-btn:focus-visible {
+    outline: 3px solid var(--color-frost-white);
+    outline-offset: 4px;
   }
 
   .mascot-squash {
@@ -215,15 +220,14 @@ const {
     const mascots = document.querySelectorAll<HTMLElement>('[data-mascot-root]');
     if (!mascots.length) return;
 
-    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     mascots.forEach((mascot) => {
       // Prevent duplicate attachment across navigations
       if (mascot.dataset.mascotInitialized === 'true') return;
       mascot.dataset.mascotInitialized = 'true';
 
-      const button = mascot.querySelector<HTMLElement>('[data-mascot-btn]');
+      const button = mascot.querySelector<HTMLButtonElement>('[data-mascot-btn]');
       const squash = mascot.querySelector<HTMLElement>('[data-mascot-squash]');
       const directionsLayer = mascot.querySelector<HTMLElement>('[data-layer-directions]');
       const reactionsLayer = mascot.querySelector<HTMLElement>('[data-layer-reactions]');
@@ -235,8 +239,16 @@ const {
       const dirLayer: HTMLElement = directionsLayer;
       const reactLayer: HTMLElement = reactionsLayer;
 
-      // If user prefers reduced motion, leave static front pose and skip listeners
-      if (isReduced) return;
+      const visibility = new IntersectionObserver(([entry]) => {
+        mascot.toggleAttribute('data-in-view', entry.isIntersecting);
+      });
+      visibility.observe(mascot);
+
+      const syncMotionPreference = () => {
+        button.disabled = reducedMotion.matches;
+      };
+      syncMotionPreference();
+      reducedMotion.addEventListener('change', syncMotionPreference);
 
       const DIRECTIONS = [
         'up-left',
@@ -275,7 +287,6 @@ const {
 
       const SECTOR = (Math.PI * 2) / CLOCKWISE.length;
       const HYSTERESIS = 0.12;
-      const DEAD_ZONE = 70;
       const PAYOFFS = ['heart', 'sparkle', 'delighted'];
       const BOOP_PAYOFF = 120;
       const BOOP_END = 560;
@@ -305,8 +316,10 @@ const {
       let currentDirection = 'center';
       let currentReaction: string | null = null;
       let sector = -1;
-      let pointer: { x: number; y: number } | null = null;
+      let pointer: { x: number; y: number; type: string } | null = null;
+      let contactId: number | null = null;
       let rafId: number | null = null;
+      let squashAnimation: Animation | null = null;
       const timers: number[] = [];
       const boops = { count: 0, at: 0 };
 
@@ -335,13 +348,13 @@ const {
       }
 
       const aim = () => {
-        if (!pointer || currentReaction !== null) return;
+        if (!pointer || currentReaction !== null || reducedMotion.matches) return;
 
         const box = btnEl.getBoundingClientRect();
         const dx = pointer.x - (box.left + box.width / 2);
         const dy = pointer.y - (box.top + box.height / 2);
 
-        if (Math.hypot(dx, dy) < DEAD_ZONE) {
+        if (Math.hypot(dx, dy) < box.width * (pointer.type === 'mouse' ? 0.36 : 0.14)) {
           sector = -1;
           setDirection('center');
           return;
@@ -356,20 +369,40 @@ const {
         setDirection(CLOCKWISE[sector]);
       };
 
-      if (isFinePointer) {
-        const onPointerMove = (e: PointerEvent) => {
-          pointer = { x: e.clientX, y: e.clientY };
-          if (rafId === null) {
-            rafId = window.requestAnimationFrame(() => {
-              aim();
-              rafId = null;
-            });
-          }
-        };
+      const trackPointer = (event: PointerEvent) => {
+        pointer = { x: event.clientX, y: event.clientY, type: event.pointerType };
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(() => {
+            aim();
+            rafId = null;
+          });
+        }
+      };
 
-        window.addEventListener('pointermove', onPointerMove, { passive: true });
-        window.addEventListener('scroll', aim, { passive: true });
-      }
+      window.addEventListener('pointermove', (event) => {
+        if (mascot.hasAttribute('data-in-view') && (event.pointerType === 'mouse' || event.pointerId === contactId)) {
+          trackPointer(event);
+        }
+      }, { passive: true });
+
+      btnEl.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse' && event.isPrimary) {
+          contactId = event.pointerId;
+          btnEl.setPointerCapture(event.pointerId);
+          trackPointer(event);
+        }
+      }, { passive: true });
+
+      const resetContact = (event: PointerEvent) => {
+        if (event.pointerId !== contactId) return;
+        contactId = null;
+        pointer = null;
+        sector = -1;
+        setDirection('center');
+      };
+      btnEl.addEventListener('pointerup', resetContact);
+      btnEl.addEventListener('pointercancel', resetContact);
+      btnEl.addEventListener('lostpointercapture', resetContact);
 
       // Boop interaction (click / poke)
       btnEl.addEventListener('click', () => {
@@ -396,9 +429,8 @@ const {
           later(BOOP_END, null);
         }
 
-        if (!isReduced && typeof squashEl.animate === 'function') {
-          squashEl.animate(SQUASH_KEYFRAMES, { duration: SQUASH_MS, easing: 'linear' });
-        }
+        squashAnimation?.cancel();
+        squashAnimation = squashEl.animate(SQUASH_KEYFRAMES, { duration: SQUASH_MS });
       });
     });
   }

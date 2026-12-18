@@ -59,9 +59,8 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
     <div class="page-hero__inner">
       <div class="page-hero__eyebrow" data-hero-eyebrow>
         <span class={`badge badge--${group.slug === 'tech-team' ? 'lilac' : group.slug === 'events-team' ? 'orange' : group.slug === 'community-outreach' ? 'mint' : 'periwinkle'}`}>
-          {group.title.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()} // {group.code}
+          {group.code} — WORKING GROUP
         </span>
-        <span class="eyebrow-text">WORKING GROUP</span>
       </div>
       <h1 class="page-hero__title">{group.title}.</h1>
       <p class="page-hero__desc" data-hero-lede>{group.desc}</p>
@@ -249,7 +248,6 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
   .page-hero {
     padding: var(--spacing-48) var(--spacing-24) var(--spacing-48);
     background-color: var(--color-cream-paper);
-    border-bottom: 2px solid var(--color-charcoal-ink);
     position: relative;
   }
 
@@ -337,7 +335,7 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
   }
 
   .badge--orange {
-    background: var(--color-duck-bill-orange);
+    background: var(--color-warm-orange);
     color: var(--color-charcoal-ink);
   }
 
@@ -541,9 +539,15 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
   /* BACK ROW                                                           */
   /* ------------------------------------------------------------------ */
   .back-row {
-    margin-top: var(--spacing-48);
+    margin-top: var(--spacing-64, 64px);
     display: flex;
     justify-content: center;
+  }
+
+  @media (max-width: 640px) {
+    .back-row {
+      margin-top: var(--spacing-32, 32px);
+    }
   }
 
   .back-link {
