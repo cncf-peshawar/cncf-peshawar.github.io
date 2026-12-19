@@ -38,7 +38,7 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
   <section class="page-hero">
     <div class="page-hero__inner">
       <div class="page-hero__eyebrow" data-hero-eyebrow>
-        <span class="badge badge--yellow">00 // LEADERSHIP</span>
+        <span class="badge badge--yellow">LEADERSHIP</span>
         <span class="eyebrow-text">COMMUNITY OPERATORS</span>
       </div>
       <h1 class="page-hero__title">The Team Behind Cloud Native Peshawar.</h1>
@@ -51,7 +51,7 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
   <!-- Section 01: Executive Team -->
   <section class="section-wrap">
     <div class="section-header-box" data-reveal>
-      <span class="section-eyebrow">01 // EXECUTIVE TEAM</span>
+      <span class="section-eyebrow">01 — EXECUTIVE TEAM</span>
       <h2 class="section-headline">Chapter Organizers.</h2>
       <p class="section-subtext">
         The executive team coordinating sessions, speaker curation, partnerships, and community operations.
@@ -153,7 +153,7 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
   <!-- Section 02: Working Groups (Find Your Squad) -->
   <section class="section-wrap section-wrap--alt">
     <div class="section-header-box" data-reveal>
-      <span class="section-eyebrow">02 // WORKING GROUPS</span>
+      <span class="section-eyebrow">02 — WORKING GROUPS</span>
       <h2 class="section-headline">Find Your Squad.</h2>
       <p class="section-subtext">
         Volunteer teams managing end-to-end community operations. Tap a squad to explore its members.
@@ -243,14 +243,13 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
 
 <style>
   /* ------------------------------------------------------------------ */
-  /* MOTHERDUCK NEO-BRUTALIST ATOMIC BASE STYLES                        */
+  /* TEAM PAGE BASE STYLES                                              */
   /* ------------------------------------------------------------------ */
   .page-hero {
     padding-top: var(--spacing-80);
     padding-bottom: var(--spacing-80);
     padding-inline: var(--spacing-32);
     background-color: var(--color-cream-paper);
-    border-bottom: var(--border-width, 2px) solid var(--color-charcoal-ink);
     position: relative;
     width: 100%;
     box-sizing: border-box;
@@ -314,16 +313,9 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
     position: relative;
   }
 
-  .section-wrap:not(:first-of-type) {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 600px;
-  }
-
   .section-wrap--alt {
     max-width: 100%;
     background-color: var(--color-chalk-gray);
-    border-top: 2px solid var(--color-charcoal-ink);
-    border-bottom: 2px solid var(--color-charcoal-ink);
     padding-inline: calc((100% - var(--page-max-width)) / 2 + var(--spacing-24));
   }
 
@@ -335,17 +327,6 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
 
   .section-header-box {
     margin-bottom: var(--spacing-36, 36px);
-  }
-
-  .section-eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-caption);
-    font-weight: 700;
-    color: var(--color-text-muted);
-    letter-spacing: var(--letter-spacing-wide);
-    text-transform: uppercase;
-    margin-bottom: var(--spacing-6, 6px);
-    display: block;
   }
 
   .section-headline {
@@ -417,7 +398,7 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
   }
 
   .badge--orange {
-    background: var(--color-duck-bill-orange);
+    background: var(--color-warm-orange);
     color: var(--color-charcoal-ink);
   }
 
@@ -701,7 +682,7 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
   }
 
   .wg-card--orange {
-    border-left: var(--border-accent-width, 6px) solid var(--color-duck-bill-orange);
+    border-left: var(--border-accent-width, 6px) solid var(--color-warm-orange);
   }
 
   .wg-card--mint {

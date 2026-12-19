@@ -1,10 +1,9 @@
 @import "./fonts.css";
-/* Source: DESIGN.md + CTO §4.4 corrections */
-/* Canonical MotherDuck Design Tokens with Accessibility Overrides */
+/* Shared color, type, spacing, and shape tokens. */
 
 :root {
   /* -------------------------------------------------------------------------- */
-  /* MOTHERDUCK CORE PALETTE (DESIGN.md)                                        */
+  /* COLOR PALETTE                                                               */
   /* -------------------------------------------------------------------------- */
   --color-cream-paper: #f4efea;       /* Canvas and section backgrounds */
   --color-frost-white: #ffffff;       /* Card surfaces, nav, inputs, panels */
@@ -21,7 +20,7 @@
 
   /* Marquee and Illustration */
   --color-canary-banner: #ffde00;     /* Yellow marquee band and status accents */
-  --color-duck-bill-orange: #ff9538;  /* Orange highlight wash and doodle accents */
+  --color-warm-orange: #ff9538;  /* Orange highlight wash and doodle accents */
   --color-wet-cement: #54b4de;        /* Illustration strokes (water, cloud) */
   --color-peach-blush: #fdedda;       /* Soft warm illustrated section tint */
   --color-terminal-bg: #1a1a1a;       /* Dark terminal editor surface */
@@ -39,11 +38,11 @@
   --color-marigold-sketch: #e1c427;
 
   /* -------------------------------------------------------------------------- */
-  /* ACCESSIBILITY CORRECTIONS (CTO GUIDE §4.4)                                 */
+  /* ACCESSIBILITY AND CONTRAST                                                   */
   /* -------------------------------------------------------------------------- */
-  --color-text-muted: #6b6b6b;        /* §4.4 #1: AA contrast on white (5.3:1) and cream (4.7:1) */
+  --color-text-muted: #6b6b6b;        /* AA contrast on white and cream surfaces */
   --color-text-disabled: var(--color-pencil-gray);
-  --color-on-sky: var(--color-charcoal-ink); /* §4.4 #2: Charcoal text on sky fill (6:1) */
+  --color-on-sky: var(--color-charcoal-ink); /* Charcoal text on sky fill */
   --color-charcoal-overlay: rgba(56, 56, 56, 0.45); /* Mobile drawer & modal backdrop */
 
   /* -------------------------------------------------------------------------- */
@@ -73,7 +72,7 @@
   /* Convenience Colour Aliases */
   --color-sky: var(--color-sky-crayon);
   --color-yellow: var(--color-canary-banner);
-  --color-marigold: var(--color-duck-bill-orange);
+  --color-marigold: var(--color-warm-orange);
   --color-lime: var(--color-lime-sketch);
   --color-peach: var(--color-peach-sketch);
 
@@ -92,7 +91,7 @@
   --color-signal-amber-subtle: var(--color-notebook-pale);
 
   /* -------------------------------------------------------------------------- */
-  /* SHAPES, BORDERS & SHADOWS (MotherDuck Neo-Brutalist 2px)                    */
+  /* SHAPES, BORDERS & SHADOWS                                                    */
   /* -------------------------------------------------------------------------- */
   --radius: 2px;                      /* Universal 2px radius */
   --radius-brutal: var(--radius);
@@ -115,8 +114,8 @@
   --shadow-glow: none;
 
   /* Focus & Press Physics */
-  --focus-ring: 3px solid var(--color-charcoal-ink); /* §4.4 #3 */
-  --press-transform: translate(-6px, 6px);           /* §4.4 #6 */
+  --focus-ring: 3px solid var(--color-charcoal-ink); /* Visible keyboard focus */
+  --press-transform: translate(-6px, 6px);           /* Pressed button offset */
   --transition-press: transform 0.1s ease, box-shadow 0.1s ease;
   --transition-fast: 0.1s ease;
   --transition-base: 0.15s ease;
@@ -138,15 +137,15 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 600;            /* JetBrains Mono capped at 600 */
 
-  /* Type Scale (with §4.4 #4 min 12px and §4.4 #7 responsive clamps) */
-  --font-size-display: clamp(2rem, 6vw, 3.5rem);       /* §4.4 #7: 56px max */
-  --font-size-heading-lg: clamp(1.5rem, 4vw, 2.5rem);   /* §4.4 #7: 40px max */
+  /* Responsive type scale */
+  --font-size-display: clamp(2rem, 6vw, 3.5rem);       /* 56px maximum */
+  --font-size-heading-lg: clamp(1.5rem, 4vw, 2.5rem);   /* 40px maximum */
   --font-size-heading-md: 2rem;       /* 32px */
   --font-size-heading-sm: 1.5rem;     /* 24px */
   --font-size-subheading: 1.125rem;   /* 18px */
   --font-size-body-lg: 1rem;          /* 16px */
   --font-size-body: 0.875rem;         /* 14px */
-  --font-size-caption: 0.75rem;       /* §4.4 #4: 12px min floor */
+  --font-size-caption: 0.75rem;       /* 12px minimum */
 
   --text-display: var(--font-size-display);
   --text-heading-lg: var(--font-size-heading-lg);
@@ -219,7 +218,7 @@
   --element-gap: 8px;
 
   /* -------------------------------------------------------------------------- */
-  /* T-3.0 PARALLEL WAVE ACCENT & STITCH TOKENS (ADD-ONLY)                      */
+  /* PARALLEL ACCENT TOKENS                                                       */
   /* -------------------------------------------------------------------------- */
   --border-accent-width: 6px;
   --color-live-green: var(--color-mint-sketch);

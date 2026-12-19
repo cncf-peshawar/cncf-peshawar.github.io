@@ -7,14 +7,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { currentPath = Astro.url.pathname } = Astro.props;
 
 const drawerLinks = [
-  { label: '01 // Home', href: `${base}/` },
-  { label: '02 // Events', href: `${base}/events` },
-  { label: '03 // Speak & CFP', href: `${base}/speak` },
-  { label: '04 // Sponsors', href: `${base}/sponsors` },
-  { label: '05 // Team', href: `${base}/team` },
-  { label: '06 // Blog', href: `${base}/blog` },
-  { label: '07 // Code of Conduct', href: `${base}/code-of-conduct` },
-  { label: '08 // CMS Portal', href: `${base}/admin/` },
+  { label: '01 — Home', href: `${base}/` },
+  { label: '02 — Events', href: `${base}/events` },
+  { label: '03 — Speak & CFP', href: `${base}/speak` },
+  { label: '04 — Sponsors', href: `${base}/sponsors` },
+  { label: '05 — Team', href: `${base}/team` },
+  { label: '06 — Blog', href: `${base}/blog` },
+  { label: '07 — Code of Conduct', href: `${base}/code-of-conduct` },
+  { label: '08 — Contact', href: `${base}/contact` },
+  { label: '09 — CMS Portal', href: `${base}/admin/` },
 ];
 ---
 

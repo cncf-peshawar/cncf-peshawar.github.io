@@ -1,13 +1,13 @@
 ---
 // Component: SponsorshipEmailBuilder.astro
-// Restyled interactive sponsorship proposal generator inside MotherDuck Frames
+// Sponsorship proposal generator
 import Frame from '../ui/Frame.astro';
 ---
 
 <div class="builder-anchor">
-<section id="email-builder" class="section-wrap email-builder-section">
+<section id="email-builder" class="section-wrap email-builder-section" data-light-surface>
   <div class="section-header-box">
-    <span class="section-eyebrow">02 // INTAKE & CONTACT</span>
+    <span class="section-eyebrow">03 — INTAKE & CONTACT</span>
     <h2 class="section-headline">Sponsorship Inquiry Generator.</h2>
     <p class="section-subtext">
       Fill out the required fields below to generate a formatted sponsorship proposal for email or copying.
@@ -354,8 +354,6 @@ ${org}`;
 
 <style>
   .email-builder-section {
-    background-color: var(--color-chalk-gray);
-    border-bottom: var(--border-width, 2px) solid var(--color-charcoal-ink);
     padding: clamp(36px, 6vw, 64px) clamp(16px, 4vw, 32px);
     width: 100%;
     box-sizing: border-box;
@@ -366,17 +364,6 @@ ${org}`;
     max-width: var(--container-max, 1200px);
     margin-inline: auto;
     margin-bottom: clamp(24px, 4vw, 36px);
-  }
-
-  .section-eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-caption, 0.75rem);
-    font-weight: var(--font-weight-bold, 700);
-    color: var(--color-text-muted);
-    letter-spacing: var(--letter-spacing-wide, 0.06em);
-    text-transform: uppercase;
-    margin-bottom: var(--spacing-6, 6px);
-    display: block;
   }
 
   .section-headline {

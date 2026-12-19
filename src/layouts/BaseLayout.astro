@@ -4,6 +4,7 @@ import '../styles/base.css';
 import '../styles/motion.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import LightLines from '../components/ui/LightLines.astro';
 
 interface Props {
   title?: string;
@@ -65,7 +66,14 @@ const fullTitle = title.includes("Cloud Native Peshawar") || title.includes("CNC
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <Header currentPath={canonicalURL.pathname} />
     <main id="main-content">
+      <LightLines />
       <slot />
+      <button class="light-lines-control" type="button" aria-label="Pause background animation" aria-pressed="false" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path class="pause-icon" d="M7 5h3v14H7zm7 0h3v14h-3z" />
+          <path class="play-icon" d="M8 5v14l11-7z" />
+        </svg>
+      </button>
     </main>
     <Footer />
     <script src="../scripts/motion.ts"></script>
@@ -77,5 +85,132 @@ const fullTitle = title.includes("Cloud Native Peshawar") || title.includes("CNC
     flex: 1;
     display: flex;
     flex-direction: column;
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, #2462f6 0%, #3872d5 100%);
+  }
+
+  :global(#main-content > :not(.home-light-lines, .light-lines-control, .marquee, [data-light-surface])) {
+    background-color: transparent;
+  }
+
+  :global(#main-content [data-light-surface]) {
+    background-color: var(--color-frost-white);
+    color: var(--color-charcoal-ink);
+  }
+
+  :global(#main-content .section-eyebrow) {
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: var(--spacing-8);
+    padding: 5px 12px;
+    border: 1px solid #cbd8e5;
+    border-radius: var(--radius-brutal);
+    background-color: var(--color-frost-white);
+    color: var(--color-charcoal-ink);
+    font-family: var(--font-mono);
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  :global(#main-content :is(
+    .page-hero-title,
+    .page-hero__title,
+    .page-hero-desc,
+    .page-hero__desc,
+    .hero-eyebrow-text,
+    .eyebrow-text,
+    .section-headline,
+    .section-subtext,
+    .section-title,
+    .member-section-title,
+    .post-title,
+    .not-found-title,
+    .not-found-desc,
+    .event-hero-title,
+    .event-hero-desc,
+    .event-hero-eyebrow,
+    .dev-kit__title,
+    .dev-kit__subtitle,
+    .dev-kit__section-title,
+    .author-name,
+    .author-role,
+    .breadcrumb,
+    .breadcrumb a,
+    .breadcrumb .sep
+  ):not(:where([data-light-surface] *))) {
+    color: var(--color-frost-white);
+    text-shadow: 0 1px 2px rgb(5 11 22 / 35%);
+  }
+
+  :global(#main-content .author-role),
+  :global(#main-content .breadcrumb a) {
+    text-decoration-color: var(--color-sky-crayon);
+  }
+
+  :global(#main-content .dev-kit__header) {
+    border-color: rgb(255 255 255 / 70%);
+  }
+
+  :global(#main-content .dev-kit__section-header) {
+    border-color: rgb(255 255 255 / 55%);
+  }
+
+  :global(#main-content .prose) {
+    padding: clamp(20px, 4vw, 40px);
+    color: var(--color-charcoal-ink);
+    background: var(--color-frost-white);
+    border: 2px solid var(--color-charcoal-ink);
+    box-shadow: var(--shadow-hard-sm);
+  }
+
+  .light-lines-control:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+
+  .light-lines-control {
+    position: fixed;
+    inset-inline-end: clamp(16px, 3vw, 32px);
+    inset-block-end: 24px;
+    z-index: 100;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-brutal);
+    background: rgb(8 34 91 / 88%);
+    color: white;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .light-lines-control:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+  }
+
+  .play-icon,
+  .light-lines-control[aria-pressed='true'] .pause-icon {
+    display: none;
+  }
+
+  .light-lines-control[aria-pressed='true'] .play-icon {
+    display: inline;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .light-lines-control:not([hidden]) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 639px) {
+    :global(#main-content .prose) {
+      padding: 20px;
+    }
   }
 </style>

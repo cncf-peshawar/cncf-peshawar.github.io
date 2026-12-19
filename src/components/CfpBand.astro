@@ -2,7 +2,7 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section class="cfp-band" id="cfp-section" data-reveal>
+<section class="cfp-band" id="cfp-section" data-light-surface data-reveal>
   <div class="cfp-inner">
     <span class="cfp-eyebrow">CALL FOR PROPOSALS (CFP) · ALWAYS OPEN</span>
     <h2 class="cfp-headline">Have a Cloud Native Story or Architecture to Share?</h2>
@@ -20,11 +20,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <style>
   .cfp-band {
     width: 100%;
-    background-color: var(--color-charcoal-ink);
-    color: var(--color-cream-paper);
     padding: 56px clamp(16px, 4vw, 32px);
-    border-top: var(--border-width, 2px) solid var(--color-charcoal-ink);
-    border-bottom: var(--border-width, 2px) solid var(--color-charcoal-ink);
     text-align: center;
     position: relative;
     box-sizing: border-box;
@@ -44,7 +40,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     font-size: var(--font-size-caption, 0.75rem);
     font-weight: var(--font-weight-bold, 700);
     letter-spacing: var(--letter-spacing-wide, 0.1em);
-    color: var(--color-canary-banner);
+    color: var(--color-text-muted);
     text-transform: uppercase;
   }
 
@@ -52,7 +48,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     font-family: var(--font-mono);
     font-size: clamp(1.6rem, 4vw, 2.2rem);
     font-weight: var(--font-weight-semibold, 600);
-    color: var(--color-cream-paper);
+    color: var(--color-charcoal-ink);
     line-height: var(--line-height-snug, 1.25);
     letter-spacing: var(--letter-spacing-tight, -0.01em);
     margin: 0;
@@ -68,13 +64,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   .cfp-chip {
     font-family: var(--font-mono);
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: var(--color-ice-wash);
+    border: 1px solid #cbd8e5;
     border-radius: var(--radius-brutal);
     padding: 4px 10px;
     font-size: var(--font-size-caption, 0.75rem);
-    color: var(--color-cream-paper);
-    white-space: nowrap;
+    color: var(--color-charcoal-ink);
+    max-width: 100%;
+    white-space: normal;
   }
 
   .cfp-actions {
@@ -121,7 +118,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
 
   .btn:focus-visible {
-    outline: 3px solid var(--color-cream-paper);
+    outline: 3px solid var(--color-charcoal-ink);
     outline-offset: 3px;
   }
 

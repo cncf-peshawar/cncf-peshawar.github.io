@@ -26,9 +26,20 @@ pnpm-debug.log*
 .cache/
 .parcel-cache/
 
-# Multi-Agent & Tooling Internal Working Dirs
+# Local tooling state
 .agents/
 .hallmark/
+.claude/
+.codex/
+.factory/
+.gemini/
+.reticle/
+.reticle.json
+.github/hooks/
+AI_memory.md
+AGENTS.md
+RETICLE.md
+src/components/ReticleDev.ts
 
 # Environment Variables & Secrets
 .env
@@ -67,3 +78,5 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
+/public/illustrations/mascot-concept-sheet.md
