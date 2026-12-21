@@ -41,14 +41,14 @@ const { data } = speaker;
   <div class="speaker-card__footer">
     <div class="speaker-card__links">
       {data.github && (
-        <a href={data.github} target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub">
+        <a href={data.github} target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label={`${data.name} on GitHub`}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
           </svg>
         </a>
       )}
       {data.linkedin && (
-        <a href={data.linkedin} target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+        <a href={data.linkedin} target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label={`${data.name} on LinkedIn`}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
             <rect x="2" y="9" width="4" height="12"/>
@@ -74,7 +74,7 @@ const { data } = speaker;
     background-color: var(--color-paper-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    transition: transform var(--transition-fast);
   }
 
   .speaker-card:hover {
@@ -113,7 +113,7 @@ const { data } = speaker;
     font-family: var(--font-display);
     font-weight: var(--font-weight-bold);
     font-size: var(--font-size-base);
-    color: var(--color-accent);
+    color: var(--color-link);
     text-transform: uppercase;
   }
 
@@ -131,7 +131,7 @@ const { data } = speaker;
   .speaker-card__org {
     font-size: var(--font-size-xs);
     font-family: var(--font-mono);
-    color: var(--color-accent);
+    color: var(--color-ink-muted);
   }
 
   .speaker-card__topic {
@@ -185,24 +185,23 @@ const { data } = speaker;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 44px;
+    height: 44px;
     border-radius: var(--radius-xs);
     background-color: var(--color-paper-subtle);
     color: var(--color-ink-muted);
     border: 1px solid var(--color-border);
-    transition: color var(--transition-fast), border-color var(--transition-fast);
   }
 
   .social-icon-btn:hover {
-    color: var(--color-accent);
-    border-color: var(--color-accent);
+    color: var(--color-link);
+    border-color: var(--color-link);
   }
 
   .speaker-card__slides {
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-semibold);
-    color: var(--color-accent);
+    color: var(--color-link);
   }
 
   .speaker-card__slides:hover {

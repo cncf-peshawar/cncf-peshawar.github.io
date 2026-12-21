@@ -40,9 +40,9 @@ const activeVariant = variant === 'default' ? 'terminal' : variant;
       </div>
     )}
     {title && <span class="frame__title">{title}</span>}
-    <div class="frame__actions">
-      <slot name="header-action" />
-    </div>
+    {Astro.slots.has('header-action') && (
+      <div class="frame__actions"><slot name="header-action" /></div>
+    )}
   </div>
 
   <div class:list={['frame__body', `frame__body--pad-${bodyPadding}`]}>
@@ -69,6 +69,7 @@ const activeVariant = variant === 'default' ? 'terminal' : variant;
 
   .frame__header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-12, 12px);
     padding: var(--spacing-8, 8px) var(--spacing-16, 16px);
@@ -124,7 +125,10 @@ const activeVariant = variant === 'default' ? 'terminal' : variant;
 
   .frame__actions {
     display: flex;
+    min-width: 0;
+    max-width: 100%;
     align-items: center;
+    overflow-wrap: anywhere;
     gap: var(--spacing-8, 8px);
   }
 

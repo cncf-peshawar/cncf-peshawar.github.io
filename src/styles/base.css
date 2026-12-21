@@ -46,12 +46,21 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-mono);
   color: var(--color-charcoal-ink);
   letter-spacing: var(--letter-spacing-tight, 0.02em);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular-nums,
+time {
+  font-variant-numeric: tabular-nums;
 }
 
 a {
   color: var(--color-ink);
   text-decoration: underline;
-  transition: color var(--transition-fast);
 }
 
 a:hover {
@@ -108,7 +117,7 @@ button {
 }
 
 .section {
-  padding-block: 64px;
+  padding-block: clamp(32px, 8vw, 64px);
   position: relative;
 }
 
@@ -163,18 +172,15 @@ button {
   text-decoration: underline;
   text-underline-offset: 3px;
   background-color: transparent;
-  transition: color 120ms ease-in-out, text-decoration-color 120ms ease-in-out, background-color 120ms ease-in-out;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .link-highlight,
-  .past-link,
-  .sponsor-link,
-  .partner-link,
-  .event-card__detail-link,
-  .hero-sublink,
-  .breadcrumb a {
-    transition: color 120ms ease-in-out;
+@media (pointer: coarse), (max-width: 768px) {
+  :is(.past-link, .sponsor-link, .breadcrumb a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
   }
 }
 
@@ -211,7 +217,7 @@ main .post-card__title a:focus-visible {
 /* Shared card hover behavior */
 .tier-card {
   box-shadow: var(--shadow-hard-sm, -4px 4px 0px 0px var(--color-charcoal-ink));
-  transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+  transition: transform 200ms ease-in-out;
 }
 
 .tier-card:hover {
@@ -266,10 +272,12 @@ button.btn {
   text-decoration: none !important;
   box-shadow: var(--shadow-hard-sm, -4px 4px 0px 0px var(--color-charcoal-ink));
   user-select: none;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  max-inline-size: 100%;
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
-  transition: transform 120ms ease-in-out, background-color 150ms ease-in-out, box-shadow 120ms ease-in-out, color 150ms ease-in-out;
+  transition: transform 120ms ease-in-out;
 }
 
 .btn:hover,
@@ -285,7 +293,7 @@ a.btn:active,
 button.btn:active {
   transform: translate(-2px, 2px);
   box-shadow: 0px 0px 0px 0px transparent;
-  transition: transform 40ms ease-in-out, box-shadow 40ms ease-in-out;
+  transition: transform 40ms ease-in-out;
 }
 
 .btn:focus-visible,

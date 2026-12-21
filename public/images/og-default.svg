@@ -75,7 +75,7 @@
   <line x1="100" y1="495" x2="1100" y2="495" stroke="#334155" stroke-width="1"/>
   
   <text x="100" y="535" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#F8FAFC">
-    Inaugural Gathering: CNCF Peshawar Genesis · Sep 4, 2026 @ NIC Peshawar
+    Free meetups, workshops, and hands-on labs in Peshawar, Pakistan
   </text>
   <text x="890" y="535" font-family="monospace" font-size="14" font-weight="600" fill="#38BDF8">
     cncf-peshawar.github.io

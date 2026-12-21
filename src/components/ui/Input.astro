@@ -87,7 +87,7 @@ const describedBy = [errorId, helperId].filter(Boolean).join(' ') || undefined;
   }
 
   .field__required {
-    color: var(--color-coral-sketch);
+    color: var(--color-error-text);
     margin-left: 2px;
   }
 
@@ -102,7 +102,6 @@ const describedBy = [errorId, helperId].filter(Boolean).join(' ') || undefined;
     border-radius: var(--radius-brutal);
     width: 100%;
     box-sizing: border-box;
-    transition: border-color var(--transition-fast, 0.1s ease);
     -webkit-appearance: none;
     appearance: none;
   }
@@ -137,7 +136,7 @@ const describedBy = [errorId, helperId].filter(Boolean).join(' ') || undefined;
   }
 
   .field__message--error {
-    color: var(--color-coral-sketch);
+    color: var(--color-error-text);
     font-weight: var(--font-weight-medium, 500);
   }
 

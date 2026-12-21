@@ -56,11 +56,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="report-box brutal-card">
         <p class="report-line">
           <strong>Chapter Organizers:</strong>
-          <a href="mailto:cncfpeshawar@gmail.com">cncfpeshawar@gmail.com</a>
+          <a class="report-link" href="mailto:cncfpeshawar@gmail.com">cncfpeshawar@gmail.com</a>
         </p>
         <p class="report-line">
           <strong>CNCF Global Conduct Committee:</strong>
-          <a href="mailto:conduct@cncf.io">conduct@cncf.io</a>
+          <a class="report-link" href="mailto:conduct@cncf.io">conduct@cncf.io</a>
         </p>
       </div>
 
@@ -178,10 +178,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     align-items: center;
   }
 
-  .report-line a {
+  .report-link {
     color: var(--color-charcoal-ink);
     text-decoration: underline;
     text-decoration-color: var(--color-sky-crayon);
+  }
+
+  @media (pointer: coarse), (max-width: 768px) {
+    .report-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+    }
   }
 
   .report-line a:hover {

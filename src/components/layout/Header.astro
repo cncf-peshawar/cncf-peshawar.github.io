@@ -36,7 +36,7 @@ const { currentPath = Astro.url.pathname } = Astro.props;
         id="mobile-nav-toggle"
         class="mobile-nav-toggle"
         type="button"
-        aria-label="Toggle navigation menu"
+        aria-label="Menu"
         aria-expanded="false"
         aria-controls="mobile-nav-drawer"
       >
@@ -45,6 +45,7 @@ const { currentPath = Astro.url.pathname } = Astro.props;
           <line x1="3" y1="12" x2="21" y2="12"/>
           <line x1="3" y1="18" x2="21" y2="18"/>
         </svg>
+        <span>Menu</span>
       </button>
     </div>
   </div>
@@ -135,7 +136,7 @@ const { currentPath = Astro.url.pathname } = Astro.props;
     border-radius: var(--radius-brutal);
     padding: 8px 16px;
     box-shadow: -3px 3px 0px 0px var(--color-charcoal-ink);
-    transition: transform var(--transition-fast, 0.1s ease), box-shadow var(--transition-fast, 0.1s ease);
+    transition: transform var(--transition-fast, 0.1s ease);
     min-height: 44px;
   }
 
@@ -158,17 +159,30 @@ const { currentPath = Astro.url.pathname } = Astro.props;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
     height: 44px;
     min-width: 44px;
     min-height: 44px;
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: 12px;
+    font-weight: 700;
     background-color: var(--color-frost-white);
     border: 2px solid var(--color-charcoal-ink);
     border-radius: var(--radius-brutal);
     color: var(--color-charcoal-ink);
     box-shadow: -3px 3px 0px 0px var(--color-charcoal-ink);
     cursor: pointer;
-    transition: transform var(--transition-fast, 0.1s ease), box-shadow var(--transition-fast, 0.1s ease);
+    transition: transform var(--transition-fast, 0.1s ease);
+  }
+
+  @media (max-width: 479px) {
+    .site-header {
+      padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+    }
+
+    .header-action-cta {
+      display: none;
+    }
   }
 
   @media (min-width: 1200px) {

@@ -41,6 +41,8 @@
   /* ACCESSIBILITY AND CONTRAST                                                   */
   /* -------------------------------------------------------------------------- */
   --color-text-muted: #6b6b6b;        /* AA contrast on white and cream surfaces */
+  --color-link: #17469c;              /* Link text on light backgrounds */
+  --color-error-text: #a32222;        /* Validation text on light backgrounds */
   --color-text-disabled: var(--color-pencil-gray);
   --color-on-sky: var(--color-charcoal-ink); /* Charcoal text on sky fill */
   --color-charcoal-overlay: rgba(56, 56, 56, 0.45); /* Mobile drawer & modal backdrop */

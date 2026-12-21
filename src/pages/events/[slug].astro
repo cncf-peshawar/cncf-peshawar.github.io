@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CANCELED, EVENT_TIMEZONE, UPCOMING, getEventSchedule, parseCalendarDate, parseEventTimeRange, resolveEventStatus } from '../../lib/event-lifecycle.mjs';
 
 export async function getStaticPaths() {
   const events = await getCollection('events');
@@ -18,25 +19,39 @@ const { event } = Astro.props;
 const { data } = event;
 const { Content } = await event.render();
 
-const parsedDate = new Date(data.date);
-const eventDate = !isNaN(parsedDate.getTime())
-  ? parsedDate.toLocaleDateString('en-US', {
+const schedule = getEventSchedule(event);
+const eventDate = schedule
+  ? schedule.startsAt.toLocaleDateString('en-US', {
       weekday: 'long',
       month: 'long',
       day: 'numeric',
-      year: 'numeric'
+      year: 'numeric',
+      timeZone: EVENT_TIMEZONE
     })
   : (data.date || 'Date TBA');
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const isUpcoming = data.status === 'upcoming' && new Date(`${data.date}T23:59:59+05:00`).getTime() >= Date.now();
+const status = resolveEventStatus(event);
+const isUpcoming = status === UPCOMING;
 
-const isVirtual = /virtual/i.test(data.venue || '');
-const eventJsonLd = (data.title && data.date) ? {
+const isVirtual = /\b(virtual|online)\b/i.test(`${data.venue} ${data.location}`);
+const siteURL = new URL(`${base}/`, Astro.site);
+const eventURL = new URL(`events/${event.slug}/`, siteURL).href;
+const timeRange = parseEventTimeRange(data.time);
+const startDate = schedule && (schedule.source === 'absolute' || timeRange)
+  ? schedule.startsAt.toISOString()
+  : parseCalendarDate(data.date) ? data.date.trim().slice(0, 10) : undefined;
+const endDate = schedule?.source === 'zoned' && timeRange?.endMinutes != null && timeRange.endMinutes !== timeRange.startMinutes
+  ? schedule.endsAt.toISOString()
+  : undefined;
+const eventJsonLd = startDate ? {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: data.title,
-  startDate: data.date,
+  '@id': `${eventURL}#event`,
+  startDate,
+  endDate,
+  eventStatus: status === CANCELED ? 'https://schema.org/EventCancelled' : undefined,
   eventAttendanceMode: isVirtual
     ? 'https://schema.org/OnlineEventAttendanceMode'
     : 'https://schema.org/OfflineEventAttendanceMode',
@@ -48,25 +63,25 @@ const eventJsonLd = (data.title && data.date) ? {
     : {
         '@type': 'Place',
         name: data.venue,
-        address: data.location || 'Peshawar, KPK, Pakistan'
+        address: data.location
       },
-  url: `https://cncf-peshawar.github.io/events/${event.slug}/`,
+  url: eventURL,
   ...(data.summary ? { description: data.summary } : {}),
   organizer: {
     '@type': 'Organization',
-    name: 'CNCF Peshawar',
-    url: 'https://cncf-peshawar.github.io/'
+    '@id': new URL('#organization', siteURL).href,
+    name: 'Cloud Native Peshawar',
+    url: siteURL.href
   },
   isAccessibleForFree: true
 } : undefined;
 ---
 
-<BaseLayout title={`${data.title} | CNCF Peshawar`} description={data.summary}>
-  {eventJsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(eventJsonLd)} />}
+<BaseLayout title={`${data.title} | CNCF Peshawar`} description={data.summary} structuredData={eventJsonLd}>
   <!-- Top Breadcrumb Bar -->
   <div class="breadcrumb-strip">
     <div class="breadcrumb-inner">
-      <a href={`${base}/events`} class="back-link btn btn-outline btn-sm">
+      <a href={`${base}/events/`} class="back-link btn btn-outline btn-sm">
         ← Back to All Events
       </a>
     </div>
@@ -79,9 +94,8 @@ const eventJsonLd = (data.title && data.date) ? {
         {isUpcoming ? (
           <span class="badge badge--live badge-canary">Upcoming Meetup</span>
         ) : (
-          <span class="badge badge-white">Completed Event</span>
+          <span class="badge badge-white">{status === CANCELED ? 'Canceled Event' : 'Completed Event'}</span>
         )}
-        <span class="hero-eyebrow-text">EVENT SPECIFICATION</span>
       </div>
       <h1 class="event-detail__title event-hero-title">{data.title}</h1>
       {data.summary && (
@@ -131,7 +145,7 @@ const eventJsonLd = (data.title && data.date) ? {
 
           <div class="info-item">
             <span class="info-label">DATE & TIME</span>
-            <span class="info-val tabular-nums">{eventDate}</span>
+            <time class="info-val tabular-nums" datetime={startDate}>{eventDate}</time>
             <span class="info-subval tabular-nums">{data.time}</span>
           </div>
 

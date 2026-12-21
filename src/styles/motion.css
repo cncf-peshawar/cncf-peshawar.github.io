@@ -1,5 +1,3 @@
-@import "lenis/dist/lenis.css";
-
 /* Motion behavior and reduced-motion safeguards. */
 
 /* Critical Safety: content is visible by default (opacity: 1)                */
@@ -23,13 +21,17 @@ html.js-motion:not(.motion-reduced) [data-reveal-group] [data-reveal-item]:not(.
 /* Keep the entrance at 400 ms; interactive cards use the 200 ms hover rhythm once settled. */
 html.js-motion:not(.motion-reduced) :is(.exec-card, .wg-card)[data-reveal].is-revealed.reveal-settled,
 html.js-motion:not(.motion-reduced) :is(.member-card, .post-card)[data-reveal-item].is-revealed.reveal-settled {
-  transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+  transition: transform 200ms ease-in-out;
 }
 
 /* Reduced Motion Invariants (WCAG 2.2.2 / 2.3.3) */
 @media (prefers-reduced-motion: reduce) {
   html, body {
     scroll-behavior: auto !important;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
   }
 
   [data-reveal],

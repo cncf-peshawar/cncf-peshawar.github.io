@@ -30,8 +30,8 @@ const selectOptions = [
 ];
 ---
 
-<BaseLayout title="UI Primitives Dev Kit">
-  <main class="dev-kit" id="main-content">
+<BaseLayout title="UI Primitives Dev Kit | CNCF Peshawar" description="Internal reference for the components used on the Cloud Native Peshawar website." noindex>
+  <div class="dev-kit">
     <header class="dev-kit__header">
       <Badge variant="canary">UI COMPONENTS</Badge>
       <h1 class="dev-kit__title">UI Primitives</h1>
@@ -256,7 +256,7 @@ const selectOptions = [
 
       <Frame title="bash ~ cncf-peshawar/cluster-probe">
         <div slot="header-action">
-          <Badge variant="canary">PROD</Badge>
+          <Badge variant="canary">Example output</Badge>
         </div>
         <pre class="dev-kit__terminal-output"><code>$ kubectl get nodes -o wide
 NAME                  STATUS   ROLES           AGE   VERSION
@@ -379,11 +379,12 @@ $ cncf-peshawar status --gate h2
         </Card>
       </div>
     </section>
-  </main>
+  </div>
 </BaseLayout>
 
 <style>
   .dev-kit {
+    width: 100%;
     max-width: var(--container-max, 1200px);
     margin-inline: auto;
     padding-inline: var(--spacing-24, 24px);
@@ -453,7 +454,7 @@ $ cncf-peshawar status --gate h2
 
   .dev-kit__card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: var(--spacing-20, 20px);
   }
 
@@ -476,6 +477,10 @@ $ cncf-peshawar status --gate h2
     margin: 0;
   }
 
+  .dev-kit :global(.card--terminal) .dev-kit__card-title {
+    color: var(--color-frost-white);
+  }
+
   .dev-kit__row {
     display: flex;
     flex-wrap: wrap;
@@ -489,6 +494,8 @@ $ cncf-peshawar status --gate h2
     font-size: var(--font-size-body, 0.875rem);
     line-height: var(--line-height-relaxed, 1.6);
     color: var(--color-frost-white);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   .dev-kit__form {
@@ -499,14 +506,22 @@ $ cncf-peshawar status --gate h2
 
   .dev-kit__form-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: var(--spacing-16, 16px);
   }
 
   .dev-kit__form-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-12, 12px);
     padding-top: var(--spacing-12, 12px);
+  }
+
+  @media (pointer: coarse), (max-width: 768px) {
+    .dev-kit :global(:is(button, a.tag)) {
+      min-inline-size: 44px;
+      min-block-size: 44px;
+    }
   }
 </style>

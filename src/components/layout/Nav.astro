@@ -8,29 +8,29 @@ const { currentPath = Astro.url.pathname } = Astro.props;
 
 const navLinks = [
   { name: 'Home', href: `${base}/` },
-  { name: 'Events', href: `${base}/events` },
-  { name: 'Speak', href: `${base}/speak` },
-  { name: 'Sponsors', href: `${base}/sponsors` },
-  { name: 'Team', href: `${base}/team` },
-  { name: 'Blog', href: `${base}/blog` },
-  { name: 'Code of Conduct', href: `${base}/code-of-conduct` },
-  { name: 'Contact', href: `${base}/contact` },
+  { name: 'Events', href: `${base}/events/` },
+  { name: 'Speak', href: `${base}/speak/` },
+  { name: 'Sponsors', href: `${base}/sponsors/` },
+  { name: 'Team', href: `${base}/team/` },
+  { name: 'Blog', href: `${base}/blog/` },
+  { name: 'Code of Conduct', href: `${base}/code-of-conduct/` },
+  { name: 'Contact', href: `${base}/contact/` },
 ];
 ---
 
 <nav class="desktop-nav" aria-label="Main Navigation">
   <ul class="desktop-nav-list" role="list">
     {navLinks.map((link) => {
-      const isHome = link.href === `${base}/` || link.href === '/';
-      const isActive = isHome
-        ? currentPath === '/' || currentPath === '' || currentPath === `${base}/` || currentPath === base
-        : currentPath === link.href || currentPath.startsWith(`${link.href}/`);
+      const pathname = currentPath.replace(/\/$/, '');
+      const linkPath = link.href.replace(/\/$/, '');
+      const isCurrent = pathname === linkPath;
+      const isActive = isCurrent || (linkPath !== base && pathname.startsWith(`${linkPath}/`));
       return (
         <li>
           <a
             href={link.href}
             class={`nav-item-link ${isActive ? 'is-active' : ''}`}
-            aria-current={isActive ? 'page' : undefined}
+            aria-current={isCurrent ? 'page' : undefined}
           >
             {link.name}
           </a>
@@ -82,7 +82,6 @@ const navLinks = [
     letter-spacing: 0.02em;
     padding: 6px 8px;
     border-bottom: 2px solid transparent;
-    transition: color 120ms ease-in-out, border-color 120ms ease-in-out;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -93,12 +92,6 @@ const navLinks = [
     border-bottom-color: var(--color-sky-crayon);
     color: var(--color-terminal-bg);
     font-weight: 700;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .nav-item-link {
-      transition: color 120ms ease-in-out;
-    }
   }
 
   .nav-item-link:focus-visible,
@@ -128,7 +121,7 @@ const navLinks = [
     border-radius: var(--radius-brutal);
     padding: 8px 16px;
     box-shadow: -4px 4px 0px 0px var(--color-charcoal-ink);
-    transition: transform var(--transition-fast, 0.1s ease), box-shadow var(--transition-fast, 0.1s ease);
+    transition: transform var(--transition-fast, 0.1s ease);
     min-height: 44px;
   }
 

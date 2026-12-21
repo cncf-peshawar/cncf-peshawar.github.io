@@ -39,30 +39,41 @@ export function initContactPage() {
   const userSubjectField = document.getElementById('contact-subject');
   const messageField = document.getElementById('contact-message');
   const copyBtn = document.getElementById('copy-email-btn');
+  const copyStatus = document.getElementById('copy-email-status');
 
   if (!contactEmail || !(submitBtn instanceof HTMLButtonElement) || !submitLabel || !resultEl ||
       !(subjectField instanceof HTMLInputElement) || !(userSubjectField instanceof HTMLInputElement) ||
       !(messageField instanceof HTMLTextAreaElement)) return;
 
   form.dataset.contactInitialized = 'true';
+  form.noValidate = true;
   const radios = form.querySelectorAll('input[name="inquiry_type"]');
+  const fields = Array.from(form.querySelectorAll('input[required], textarea[required]'));
 
-  function syncRadioClasses() {
-    radios.forEach((radio) => {
-      radio.closest('.radio-card')?.classList.toggle('is-checked', radio.checked);
-    });
+  function validateField(field) {
+    const error = document.getElementById(`${field.id}-error`);
+    if (!error) return;
+    error.hidden = field.validity.valid;
+    error.textContent = field.validationMessage;
+    if (field.validity.valid) {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+    } else {
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', error.id);
+    }
   }
 
   function showResult(message, state) {
-    resultEl.textContent = message;
     resultEl.className = `form-result is-${state}`;
-    resultEl.hidden = false;
+    resultEl.textContent = message;
   }
 
   copyBtn?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(contactEmail);
       copyBtn.textContent = 'Copied! ✓';
+      if (copyStatus) copyStatus.textContent = 'Email address copied.';
       setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
     } catch {
       const selection = window.getSelection();
@@ -73,18 +84,22 @@ export function initContactPage() {
         selection.removeAllRanges();
         selection.addRange(range);
         copyBtn.textContent = 'Selected (Ctrl+C)';
+        if (copyStatus) copyStatus.textContent = 'Email address selected. Copy it using your device.';
         setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2500);
       }
     }
   });
 
-  syncRadioClasses();
+  fields.forEach((field) => field.addEventListener('input', () => {
+    if (field.hasAttribute('aria-invalid')) validateField(field);
+  }));
+  form.addEventListener('invalid', (event) => validateField(event.target), true);
+
   radios.forEach((radio) => {
     radio.addEventListener('change', () => {
       if (radio.checked) {
         subjectField.value = `CNCF Peshawar [${radio.value}] — ${userSubjectField.value || 'Inquiry'}`;
       }
-      syncRadioClasses();
     });
   });
 
@@ -108,8 +123,8 @@ export function initContactPage() {
     submitBtn.disabled = true;
     submitBtn.setAttribute('aria-busy', 'true');
     submitLabel.textContent = 'Sending…';
-    resultEl.hidden = true;
     resultEl.className = 'form-result';
+    resultEl.textContent = '';
 
     const payload = Object.fromEntries(new FormData(form).entries());
 
@@ -118,7 +133,6 @@ export function initContactPage() {
 
       showResult('FormSubmit accepted your message for processing. If the form needs activation, an organizer must confirm it before FormSubmit forwards the message.', 'success');
       form.reset();
-      syncRadioClasses();
     } catch {
       const mailtoLink = buildContactMailto(contactEmail, userSubjectField.value, messageField.value);
       resultEl.replaceChildren(
@@ -127,7 +141,6 @@ export function initContactPage() {
         document.createTextNode(' instead.')
       );
       resultEl.className = 'form-result is-error';
-      resultEl.hidden = false;
     } finally {
       submitBtn.disabled = false;
       submitBtn.removeAttribute('aria-busy');
