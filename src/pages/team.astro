@@ -164,7 +164,7 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
       {workingGroups.map(group => {
         const groupColor = group.slug === 'tech-team' ? 'lilac' : group.slug === 'events-team' ? 'orange' : group.slug === 'community-outreach' ? 'mint' : 'periwinkle';
         return (
-          <a href={`${base}/team/${group.slug}`} class={`wg-card brutal-card wg-card--${groupColor}`} data-reveal>
+          <a href={`${base}/team/${group.slug}/`} class={`wg-card brutal-card wg-card--${groupColor}`} data-reveal>
             <div class="wg-card__top">
               <span class={`badge badge--${groupColor}`}>{group.code}</span>
               <span class="wg-card__count">{group.members.length} {group.members.length === 1 ? 'MEMBER' : 'MEMBERS'}</span>
@@ -307,7 +307,8 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
   }
 
   .section-wrap {
-    padding: var(--spacing-60) var(--spacing-24);
+    width: 100%;
+    padding: clamp(32px, 6vw, var(--spacing-60)) var(--spacing-24);
     max-width: var(--page-max-width);
     margin: 0 auto;
     position: relative;
@@ -778,7 +779,7 @@ function getLocalTeamAsset(avatar?: string): ImageMetadata | null {
   }
 
   .wg-card:hover .wg-card__cta {
-    color: var(--color-sky-crayon);
+    color: var(--color-link);
   }
 
   /* ------------------------------------------------------------------ */

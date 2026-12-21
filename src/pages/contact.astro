@@ -22,19 +22,19 @@ const faqs = [
   {
     q: 'How do I submit a talk proposal?',
     a: 'Visit the Speak & CFP page for formats, mentorship details, and our structured submission guidelines.',
-    href: `${base}/speak`,
+    href: `${base}/speak/`,
     cta: 'Go to Speak & CFP'
   },
   {
     q: 'How can our company sponsor a meetup?',
     a: 'Review our community sponsorship tiers and generate an inquiry on the Sponsors page.',
-    href: `${base}/sponsors`,
+    href: `${base}/sponsors/`,
     cta: 'View Sponsorship Tiers'
   },
   {
     q: 'What code of conduct applies to community interactions?',
     a: 'CNCF Peshawar adheres strictly to the official Linux Foundation & CNCF Community Code of Conduct.',
-    href: `${base}/code-of-conduct`,
+    href: `${base}/code-of-conduct/`,
     cta: 'Read the Code of Conduct'
   },
 ];
@@ -46,7 +46,6 @@ const faqs = [
 >
   <section class="page-header section">
     <div class="container">
-      <span class="badge badge--live">Get in Touch</span>
       <h1 class="page-header__title">Talk to the Organizing Team.</h1>
       <p class="page-header__desc">
         Have questions, a talk idea, a partnership proposal, or want to volunteer? Send a message below or email us directly.
@@ -65,6 +64,7 @@ const faqs = [
           <div class="coordinate-row__value-group">
             <a href={`mailto:${CONTACT_EMAIL}`} class="coordinate-row__value">{CONTACT_EMAIL}</a>
             <button type="button" class="copy-btn" id="copy-email-btn" aria-label="Copy direct email address">Copy</button>
+            <span class="sr-only" id="copy-email-status" role="status"></span>
           </div>
         </div>
 
@@ -88,7 +88,7 @@ const faqs = [
         </div>
 
         <p class="coordinates-card__note">
-          Governed by the <a href="https://www.linuxfoundation.org" target="_blank" rel="noopener noreferrer">Linux Foundation</a> &amp; CNCF's shared community standards. Read our <a href={`${base}/code-of-conduct`}>Code of Conduct</a>.
+          Governed by the <a href="https://www.linuxfoundation.org" target="_blank" rel="noopener noreferrer">Linux Foundation</a> &amp; CNCF's shared community standards. Read our <a href={`${base}/code-of-conduct/`}>Code of Conduct</a>.
         </p>
       </div>
 
@@ -96,7 +96,7 @@ const faqs = [
       <div class="contact-form-card">
         <h2 class="contact-form-card__title">Send a Message</h2>
 
-        <form id="contact-form" class="form-stack" data-contact-email={CONTACT_EMAIL} novalidate>
+        <form id="contact-form" class="form-stack" method="post" action={`https://formsubmit.co/${CONTACT_EMAIL}`} data-contact-email={CONTACT_EMAIL}>
           <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
@@ -106,10 +106,12 @@ const faqs = [
             <div class="form-group">
               <label for="contact-name">Full Name <span class="required">*</span></label>
               <input type="text" id="contact-name" name="name" class="form-input" required autocomplete="name" placeholder="Your name" />
+              <span id="contact-name-error" class="field-error" hidden></span>
             </div>
             <div class="form-group">
               <label for="contact-email">Email Address <span class="required">*</span></label>
               <input type="email" id="contact-email" name="email" class="form-input" required autocomplete="email" placeholder="your@email.com" />
+              <span id="contact-email-error" class="field-error" hidden></span>
             </div>
           </div>
 
@@ -128,17 +130,19 @@ const faqs = [
           <div class="form-group">
             <label for="contact-subject">Subject <span class="required">*</span></label>
             <input type="text" id="contact-subject" name="subject" class="form-input" required placeholder="What is your message about?" />
+            <span id="contact-subject-error" class="field-error" hidden></span>
           </div>
 
           <div class="form-group">
             <label for="contact-message">Message <span class="required">*</span></label>
             <textarea id="contact-message" name="message" rows="5" class="form-textarea" required placeholder="Share the details of your inquiry..."></textarea>
+            <span id="contact-message-error" class="field-error" hidden></span>
           </div>
 
           <!-- Third-Party Relay & Privacy Disclosure -->
           <div class="form-disclosure">
             <p>
-              FormSubmit.co processes your submission and forwards it to <code>{CONTACT_EMAIL}</code>. FormSubmit may retain submission data for up to 30 days and provides organizers with access to a submission archive. Read the <a href="https://formsubmit.co/privacy" target="_blank" rel="noopener noreferrer">FormSubmit Privacy Policy</a> and <a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">service documentation</a>.
+              FormSubmit.co processes your submission and forwards it to <code>{CONTACT_EMAIL}</code>. FormSubmit may retain submission data for up to 30 days and provides organizers with access to a submission archive. Read the <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit Privacy Policy (PDF)</a> and <a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">service documentation</a>.
             </p>
             <p class="form-disclosure__direct">
               Prefer to bypass the form relay? Email us directly at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
@@ -149,7 +153,7 @@ const faqs = [
             <span id="contact-submit-label">Send Message</span>
           </button>
 
-          <div id="contact-result" class="form-result" role="status" aria-live="polite" hidden></div>
+          <div id="contact-result" class="form-result" role="status"></div>
         </form>
       </div>
     </div>
@@ -159,7 +163,6 @@ const faqs = [
   <section class="section section--subtle">
     <div class="container">
       <div class="section-header">
-        <span class="section-header__num">FAQ</span>
         <h2 class="section-header__title">Common Questions.</h2>
       </div>
       <div class="faq-grid">
@@ -194,14 +197,14 @@ const faqs = [
 
   .contact-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xl);
     align-items: start;
   }
 
   @media (min-width: 960px) {
     .contact-grid {
-      grid-template-columns: 0.85fr 1.15fr;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     }
   }
 
@@ -210,7 +213,8 @@ const faqs = [
     background-color: var(--color-paper-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    padding: var(--space-xl);
+    padding: clamp(16px, 4vw, var(--space-xl));
+    overflow-wrap: anywhere;
   }
 
   .coordinates-card__title,
@@ -240,8 +244,11 @@ const faqs = [
     color: var(--color-ink);
   }
 
-  a.coordinate-row__value:hover {
-    color: var(--color-accent);
+  a.coordinate-row__value,
+  .faq-card a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .coordinate-row__value-group {
@@ -261,7 +268,6 @@ const faqs = [
     border: 1px solid var(--color-border);
     border-radius: var(--radius-xs);
     cursor: pointer;
-    transition: color var(--transition-fast), border-color var(--transition-fast);
   }
 
   .copy-btn:hover {
@@ -287,12 +293,11 @@ const faqs = [
     background-color: var(--color-paper-card-hover);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    transition: border-color var(--transition-fast), color var(--transition-fast);
   }
 
   .connector-tile:hover {
     border-color: var(--color-border-hover);
-    color: var(--color-accent);
+    background-color: var(--color-ice-wash);
   }
 
   .coordinates-card__note {
@@ -303,7 +308,7 @@ const faqs = [
   }
 
   .coordinates-card__note a {
-    color: var(--color-accent);
+    color: var(--color-link);
   }
 
   .form-stack {
@@ -328,6 +333,7 @@ const faqs = [
     display: flex;
     flex-direction: column;
     gap: var(--space-2xs);
+    min-width: 0;
   }
 
   .form-group label {
@@ -337,13 +343,19 @@ const faqs = [
     color: var(--color-ink);
   }
 
-  .required {
-    color: var(--color-accent);
+  .required,
+  .field-error {
+    color: var(--color-error-text);
+  }
+
+  .field-error {
+    font-size: var(--font-size-xs);
   }
 
   .form-input,
   .form-textarea {
     width: 100%;
+    min-height: 44px;
     padding: 0.65rem 0.85rem;
     font-family: var(--font-body);
     font-size: var(--font-size-sm);
@@ -351,7 +363,6 @@ const faqs = [
     background-color: var(--color-paper-card-hover);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   }
 
   .form-input:focus-visible,
@@ -372,14 +383,8 @@ const faqs = [
 
   .radio-card-group {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
     gap: var(--space-2xs);
-  }
-
-  @media (min-width: 480px) {
-    .radio-card-group {
-      grid-template-columns: repeat(4, 1fr);
-    }
   }
 
   .radio-card {
@@ -393,12 +398,16 @@ const faqs = [
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: border-color var(--transition-fast), background-color var(--transition-fast);
   }
 
-  .radio-card.is-checked {
-    border-color: var(--color-accent);
+  .radio-card:has(:checked) {
+    border-color: var(--color-link);
     background-color: var(--color-accent-subtle);
+  }
+
+  .radio-card:has(:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
 
   .radio-card span {
@@ -417,7 +426,7 @@ const faqs = [
   }
 
   .form-disclosure a {
-    color: var(--color-accent);
+    color: var(--color-link);
     text-decoration: underline;
   }
 
@@ -432,6 +441,16 @@ const faqs = [
     border-radius: var(--radius-sm);
     border: 1px solid var(--color-border);
     line-height: var(--line-height-normal);
+  }
+
+  .form-result:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .form-result.is-success {
@@ -485,7 +504,7 @@ const faqs = [
   .faq-card a {
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
-    color: var(--color-accent);
+    color: var(--color-link);
   }
 </style>
 

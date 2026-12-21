@@ -189,7 +189,7 @@ const repeatedSequence = Array(3).fill(itemSequence).join(` ${separator} `);
     align-items: center;
     gap: 6px;
     line-height: 1;
-    transition: transform var(--transition-fast, 0.1s ease), box-shadow var(--transition-fast, 0.1s ease);
+    transition: transform var(--transition-fast, 0.1s ease);
   }
 
   .marquee__pause-btn:hover {
@@ -223,9 +223,15 @@ const repeatedSequence = Array(3).fill(itemSequence).join(` ${separator} `);
 
     .marquee__track {
       animation: none !important;
+      display: block;
       width: auto;
       white-space: normal;
+      overflow-wrap: anywhere;
       text-align: center;
+    }
+
+    .marquee__content {
+      display: block;
     }
 
     .marquee__text {

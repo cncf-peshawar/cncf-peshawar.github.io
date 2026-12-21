@@ -6,39 +6,32 @@ import Mascot from '../components/ui/Mascot.astro';
 import CfpBand from '../components/CfpBand.astro';
 import LinkButton from '../components/ui/LinkButton.astro';
 import Marquee from '../components/ui/Marquee.astro';
+import { selectPastEvents, selectUpcomingEvents } from '../lib/event-lifecycle.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-// Query collections safely
 const allEvents = await getCollection('events');
-const getTimestamp = (dateStr: string) => {
-  const ts = new Date(dateStr).getTime();
-  return isNaN(ts) ? 0 : ts;
-};
-const isScheduledAhead = (dateStr: string) => new Date(`${dateStr}T23:59:59+05:00`).getTime() >= Date.now();
-// Upcoming events sorted chronologically (nearest upcoming first)
-const upcomingEvents = allEvents
-  .filter(e => e.data.status === 'upcoming' && isScheduledAhead(e.data.date))
-  .sort((a, b) => getTimestamp(a.data.date) - getTimestamp(b.data.date));
-
-const nextFeaturedEvent = upcomingEvents.length > 0 ? upcomingEvents[0] : undefined;
-const completedEvents = allEvents
-  .filter(e => e.data.status === 'completed')
-  .sort((a, b) => getTimestamp(b.data.date) - getTimestamp(a.data.date));
+const now = new Date();
+const [nextFeaturedEvent] = selectUpcomingEvents(allEvents, now);
+const completedEvents = selectPastEvents(allEvents, now);
 const sponsors = await getCollection('sponsors');
 const nicSponsor = sponsors.find(s => s.slug === 'nic-peshawar')!;
 const nsaveSponsor = sponsors.find(s => s.slug === 'nsave')!;
 
+const siteURL = new URL(`${base}/`, Astro.site);
+const organizationId = new URL('#organization', siteURL).href;
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Organization',
-      name: 'CNCF Peshawar',
-      url: 'https://cncf-peshawar.github.io/',
+      '@id': organizationId,
+      name: 'Cloud Native Peshawar',
+      alternateName: 'CNCF Peshawar',
+      url: siteURL.href,
+      logo: new URL(`${base}/images/logo-mark.png`, siteURL).href,
       sameAs: [
         'https://ocgroups.dev/cncf/group/6vwk2n4',
-        'https://slack.cncf.io',
         'https://github.com/cncf-peshawar',
         'https://www.linkedin.com/company/cloud-native-cncf-peshawar/',
         'https://www.instagram.com/cncfpeshawar/'
@@ -46,18 +39,22 @@ const graph = {
     },
     {
       '@type': 'WebSite',
-      name: 'CNCF Peshawar',
-      url: 'https://cncf-peshawar.github.io/'
+      '@id': new URL('#website', siteURL).href,
+      name: 'Cloud Native Peshawar',
+      alternateName: 'CNCF Peshawar',
+      url: siteURL.href,
+      publisher: { '@id': organizationId },
+      inLanguage: 'en'
     }
   ]
 };
 ---
 
 <BaseLayout 
-  title="Cloud Native Peshawar — Official CNCF Community Group"
-  description="Building Peshawar's Cloud Native Future. Official CNCF Community Chapter empowering engineers and developers with Kubernetes, DevOps, MLOps, and Agentic AI."
+  title="Cloud Native Peshawar | Official CNCF Community Group"
+  description="Join CNCF Peshawar for free cloud native meetups, Kubernetes workshops, and hands-on DevOps labs in Peshawar, Pakistan."
+  structuredData={graph}
 >
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
   <section class="hero-section">
     <div class="hero-doodle-cloud" data-hero-doodle aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" fill="none" aria-hidden="true">
@@ -106,7 +103,7 @@ const graph = {
             </svg>
           </span>
         </LinkButton>
-        <LinkButton href={`${base}/events`} variant="outline">
+        <LinkButton href={`${base}/events/`} variant="outline">
           <span>Explore Meetups</span>
         </LinkButton>
       </div>
@@ -121,7 +118,7 @@ const graph = {
       </div>
 
       <div>
-        <a href={`${base}/sponsors`} class="hero-sublink link-highlight">
+        <a href={`${base}/sponsors/`} class="hero-sublink link-highlight">
           <span>Sponsor Us</span>
           <span aria-hidden="true">&rarr;</span>
         </a>
@@ -223,24 +220,20 @@ const graph = {
     <h2 class="section-title">Key Community Facts & Verifiable Commitments</h2>
     <div class="facts-grid" data-reveal-group>
       <div class="fact-card" data-reveal-item>
-        <span class="fact-num">100%</span>
         <h3 class="fact-title">100% Free & Open</h3>
-        <span class="fact-label">ACCESS — Zero barrier to entry for students & practitioners</span>
+        <span class="fact-label">Meetups and workshops are free for students and practitioners.</span>
       </div>
       <div class="fact-card" data-reveal-item>
-        <span class="fact-num">#01</span>
         <h3 class="fact-title">Official CNCF Chapter</h3>
-        <span class="fact-label">AFFILIATION — Recognized community under CNCF & Linux Foundation</span>
+        <span class="fact-label">Recognized community under CNCF and the Linux Foundation.</span>
       </div>
       <div class="fact-card" data-reveal-item>
-        <span class="fact-num">100%</span>
         <h3 class="fact-title">Hands-On & Practical</h3>
-        <span class="fact-label">MISSION — Real clusters, real architectures, zero slides-only filler</span>
+        <span class="fact-label">Practice on real clusters and work through production architectures.</span>
       </div>
       <div class="fact-card" data-reveal-item>
-        <span class="fact-num">500+</span>
         <h3 class="fact-title">Open Community</h3>
-        <span class="fact-label">COLLABORATION — Growing network of developers across Khyber Pakhtunkhwa</span>
+        <span class="fact-label">Meet developers and open-source contributors across Khyber Pakhtunkhwa.</span>
       </div>
     </div>
   </section>
@@ -311,7 +304,7 @@ const graph = {
           <span class="past-date">{new Date(`${event.data.date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase()}</span>
           <h3 class="past-name">{event.data.title}</h3>
           <p class="past-summary">{event.data.summary}</p>
-          <a href={`${base}/events/${event.slug}`} class="past-link link-highlight">Read Details →</a>
+          <a href={`${base}/events/${event.slug}/`} class="past-link link-highlight" aria-label={`Read details for ${event.data.title}`}>Read Details →</a>
         </div>
       ))}
     </div>
@@ -327,23 +320,23 @@ const graph = {
         <span class="sponsor-type">EVENT SPONSOR PARTNER</span>
         <h3 class="sponsor-name">GitHub</h3>
         <p class="sponsor-desc">Supporting open-source tooling, workshops, and developer education worldwide.</p>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="sponsor-link link-highlight">Visit Website ↗</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="sponsor-link link-highlight" aria-label="Visit website for GitHub">Visit Website ↗</a>
       </div>
       <div class="sponsor-card" data-reveal-item>
         <span class="sponsor-type">VENUE PARTNER</span>
         <h3 class="sponsor-name">National Incubation Center (NIC) Peshawar</h3>
         <p class="sponsor-desc">National Incubation Center Peshawar providing world-class gathering space.</p>
-        <a href={nicSponsor.data.website} target="_blank" rel="noopener noreferrer" class="sponsor-link link-highlight">Visit Website ↗</a>
+        <a href={nicSponsor.data.website} target="_blank" rel="noopener noreferrer" class="sponsor-link link-highlight" aria-label="Visit website for NIC Peshawar">Visit Website ↗</a>
       </div>
       <div class="sponsor-card" data-reveal-item>
         <span class="sponsor-type">EVENT SPONSOR PARTNER</span>
         <h3 class="sponsor-name">nsave</h3>
         <p class="sponsor-desc">Fintech engineering team empowering high-performance distributed systems.</p>
-        <a href={nsaveSponsor.data.website} target="_blank" rel="noopener noreferrer" class="sponsor-link link-highlight">Visit Website ↗</a>
+        <a href={nsaveSponsor.data.website} target="_blank" rel="noopener noreferrer" class="sponsor-link link-highlight" aria-label="Visit website for nsave">Visit Website ↗</a>
       </div>
     </div>
     <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-      <LinkButton href={`${base}/sponsors`} variant="primary" size="sm">Become a Community Sponsor</LinkButton>
+      <LinkButton href={`${base}/sponsors/`} variant="primary" size="sm">Become a Community Sponsor</LinkButton>
       <LinkButton href={`${base}/assets/sponsorship-prospectus.pdf`} download="CNCF_Peshawar_Sponsorship_Prospectus.pdf" variant="outline" size="sm">View Sponsorship Prospectus</LinkButton>
     </div>
   </section>
@@ -440,7 +433,6 @@ const graph = {
     padding: 8px 12px;
     margin-bottom: 12px;
     background-color: transparent;
-    transition: background-color 120ms ease-in-out;
   }
 
   .hero-section .hero-sublink {
@@ -560,7 +552,7 @@ const graph = {
     height: 100px;
   }
 
-  @media (min-width: 768px) and (max-width: 1023px) {
+  @media (min-width: 768px) and (max-width: 1199px) {
     .hero-mascot-container {
       margin: 8px auto 16px;
       padding-right: 24px;
@@ -572,7 +564,7 @@ const graph = {
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1200px) {
     .hero-mascot-container {
       position: absolute;
       top: 50px;
@@ -728,7 +720,7 @@ const graph = {
     border: 2px solid var(--color-charcoal-ink);
     border-radius: var(--radius-brutal);
     box-shadow: var(--shadow-hard-sm);
-    transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+    transition: transform 200ms ease-in-out;
     padding: 20px 18px;
     display: flex;
     flex-direction: column;
@@ -743,13 +735,6 @@ const graph = {
   .fact-card:active {
     transform: none !important;
     transition: transform 30ms ease-in-out;
-  }
-
-  .fact-num {
-    font-size: 1.85rem;
-    font-weight: 700;
-    color: var(--color-charcoal-ink);
-    line-height: 1.1;
   }
 
   .fact-title {
@@ -818,7 +803,7 @@ const graph = {
     background: var(--color-frost-white);
     border-radius: var(--radius-brutal);
     box-shadow: var(--shadow-hard-sm);
-    transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+    transition: transform 200ms ease-in-out;
     padding: 22px 20px;
     display: flex;
     flex-direction: column;
@@ -889,7 +874,7 @@ const graph = {
     border: 2px solid var(--color-charcoal-ink);
     border-radius: var(--radius-brutal);
     box-shadow: var(--shadow-hard-sm);
-    transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+    transition: transform 200ms ease-in-out;
     padding: 20px 18px;
     display: flex;
     flex-direction: column;
@@ -933,22 +918,14 @@ const graph = {
     color: var(--color-charcoal-ink);
     text-decoration: underline;
     text-underline-offset: 4px;
-    display: inline-block;
     margin-top: 6px;
     background-color: transparent;
-    transition: color 120ms ease-in-out, text-decoration-color 120ms ease-in-out, background-color 120ms ease-in-out;
   }
 
   .past-link:hover {
     background-color: var(--color-canary-banner);
     text-decoration: underline;
     text-decoration-color: var(--color-sky-crayon);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .past-link {
-      transition: color 120ms ease-in-out;
-    }
   }
 
   .past-link:focus-visible {
@@ -993,7 +970,7 @@ const graph = {
     border: 2px solid var(--color-charcoal-ink);
     border-radius: var(--radius-brutal);
     box-shadow: var(--shadow-hard-sm);
-    transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+    transition: transform 200ms ease-in-out;
     padding: 20px 18px;
     display: flex;
     flex-direction: column;
@@ -1038,7 +1015,6 @@ const graph = {
     text-decoration: underline;
     margin-top: 8px;
     background-color: transparent;
-    transition: background-color 120ms ease-in-out;
   }
 
   .sponsor-link:hover {
@@ -1056,7 +1032,7 @@ const graph = {
   html.js-motion:not(.motion-reduced) .pillar-card.is-revealed,
   html.js-motion:not(.motion-reduced) .past-card.is-revealed,
   html.js-motion:not(.motion-reduced) .sponsor-card.is-revealed {
-    transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+    transition: transform 200ms ease-in-out;
   }
 
   @media (prefers-reduced-motion: reduce) {

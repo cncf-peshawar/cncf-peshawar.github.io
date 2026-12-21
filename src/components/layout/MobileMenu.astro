@@ -7,22 +7,22 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { currentPath = Astro.url.pathname } = Astro.props;
 
 const drawerLinks = [
-  { label: '01 — Home', href: `${base}/` },
-  { label: '02 — Events', href: `${base}/events` },
-  { label: '03 — Speak & CFP', href: `${base}/speak` },
-  { label: '04 — Sponsors', href: `${base}/sponsors` },
-  { label: '05 — Team', href: `${base}/team` },
-  { label: '06 — Blog', href: `${base}/blog` },
-  { label: '07 — Code of Conduct', href: `${base}/code-of-conduct` },
-  { label: '08 — Contact', href: `${base}/contact` },
-  { label: '09 — CMS Portal', href: `${base}/admin/` },
+  { label: 'Home', href: `${base}/` },
+  { label: 'Events', href: `${base}/events/` },
+  { label: 'Speak & CFP', href: `${base}/speak/` },
+  { label: 'Sponsors', href: `${base}/sponsors/` },
+  { label: 'Team', href: `${base}/team/` },
+  { label: 'Blog', href: `${base}/blog/` },
+  { label: 'Code of Conduct', href: `${base}/code-of-conduct/` },
+  { label: 'Contact', href: `${base}/contact/` },
+  { label: 'CMS Portal', href: `${base}/admin/` },
 ];
 ---
 
 <!-- Mobile Drawer Overlay & Container -->
 <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
 
-<aside id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile Navigation Drawer">
+<aside id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile Navigation Drawer" tabindex="-1" inert>
   <div class="drawer-header">
     <span class="drawer-heading">Navigation</span>
     <button id="close-nav-btn" class="drawer-close-btn" type="button" aria-label="Close navigation menu">
@@ -36,16 +36,16 @@ const drawerLinks = [
   <nav class="drawer-nav" aria-label="Mobile Navigation">
     <ul class="drawer-list" role="list">
       {drawerLinks.map((link) => {
-        const isHome = link.href === `${base}/` || link.href === '/';
-        const isActive = isHome
-          ? currentPath === '/' || currentPath === '' || currentPath === `${base}/` || currentPath === base
-          : currentPath === link.href || currentPath.startsWith(`${link.href}/`);
+        const pathname = currentPath.replace(/\/$/, '');
+        const linkPath = link.href.replace(/\/$/, '');
+        const isCurrent = pathname === linkPath;
+        const isActive = isCurrent || (linkPath !== base && pathname.startsWith(`${linkPath}/`));
         return (
           <li>
             <a
               href={link.href}
               class={`drawer-link ${isActive ? 'is-active' : ''}`}
-              aria-current={isActive ? 'page' : undefined}
+              aria-current={isCurrent ? 'page' : undefined}
             >
               {link.label}
             </a>
@@ -91,21 +91,21 @@ const drawerLinks = [
     height: 100dvh;
     background-color: var(--color-cream-paper);
     border-left: 2px solid var(--color-charcoal-ink);
-    padding: 24px 20px;
+    padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) 20px;
     display: flex;
     flex-direction: column;
     gap: 20px;
     z-index: 9999;
     visibility: hidden;
-    transform: translateX(105%);
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+    opacity: 0;
+    transition: opacity 160ms ease-out;
     box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
     overflow-y: auto;
   }
 
   .mobile-nav-drawer.is-open {
     visibility: visible;
-    transform: translateX(0);
+    opacity: 1;
   }
 
   .drawer-header {
@@ -139,7 +139,7 @@ const drawerLinks = [
     color: var(--color-charcoal-ink);
     cursor: pointer;
     box-shadow: -3px 3px 0px 0px var(--color-charcoal-ink);
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    transition: transform 0.1s ease;
   }
 
   .drawer-close-btn:hover {
@@ -186,7 +186,6 @@ const drawerLinks = [
     border: 1px solid transparent;
     border-radius: var(--radius-brutal);
     border-bottom: 1px solid var(--color-soft-silver);
-    transition: background-color 0.1s ease, border-color 0.1s ease;
   }
 
   .drawer-link:hover {
@@ -225,7 +224,7 @@ const drawerLinks = [
     border-radius: var(--radius-brutal);
     padding: 10px 16px;
     box-shadow: -4px 4px 0px 0px var(--color-charcoal-ink);
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    transition: transform 0.1s ease;
   }
 
   .drawer-cta-btn:hover {
@@ -245,7 +244,8 @@ const drawerLinks = [
     const overlay = document.getElementById('drawer-overlay');
     const closeBtn = document.getElementById('close-nav-btn');
 
-    if (!toggleBtn || !drawer) return;
+    if (!toggleBtn || !drawer || drawer.dataset.initialized) return;
+    drawer.dataset.initialized = 'true';
     const background = Array.from(document.body.children).filter((element): element is HTMLElement =>
       element instanceof HTMLElement && element !== drawer && element !== overlay
     );
@@ -259,6 +259,7 @@ const drawerLinks = [
     function openMenu() {
       if (!toggleBtn || !drawer) return;
       toggleBtn.setAttribute('aria-expanded', 'true');
+      drawer.inert = false;
       drawer.setAttribute('aria-hidden', 'false');
       drawer.classList.add('is-open');
       if (overlay) overlay.classList.add('is-open');
@@ -268,21 +269,21 @@ const drawerLinks = [
       });
       previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-      setTimeout(() => {
-        if (drawer.classList.contains('is-open')) closeBtn?.focus();
-      }, 50);
+      closeBtn?.focus();
     }
 
     function closeMenu() {
       if (!toggleBtn || !drawer) return;
       toggleBtn.setAttribute('aria-expanded', 'false');
-      drawer.setAttribute('aria-hidden', 'true');
-      drawer.classList.remove('is-open');
       if (overlay) overlay.classList.remove('is-open');
       background.forEach(element => { element.inert = previousInert.get(element) ?? false; });
       previousInert.clear();
       document.body.style.overflow = previousOverflow;
-      toggleBtn.focus();
+      const restoreFocus = toggleBtn.getClientRects().length ? toggleBtn : document.querySelector<HTMLElement>('.brand-logo');
+      restoreFocus?.focus();
+      drawer.inert = true;
+      drawer.setAttribute('aria-hidden', 'true');
+      drawer.classList.remove('is-open');
     }
 
     // Toggle click
@@ -294,6 +295,9 @@ const drawerLinks = [
       } else {
         openMenu();
       }
+    });
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', ({ matches }) => {
+      if (matches && drawer.classList.contains('is-open')) closeMenu();
     });
 
     // Close button click

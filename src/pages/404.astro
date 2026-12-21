@@ -8,6 +8,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <BaseLayout 
   title="404 — Page Not Found | CNCF Peshawar" 
   description="The requested page could not be found on Cloud Native Peshawar."
+  noindex
 >
   <section class="not-found-section">
     <div class="not-found-card">
@@ -45,10 +46,10 @@ Error: Ingress route not registered in chapter routing table</code></pre>
         <a href={`${base}/`} class="btn btn--sky">
           <span>Return to Homepage</span>
         </a>
-        <a href={`${base}/events`} class="btn btn--outline">
+        <a href={`${base}/events/`} class="btn btn--outline">
           <span>Explore Events</span>
         </a>
-        <a href={`${base}/speak`} class="btn btn--outline">
+        <a href={`${base}/speak/`} class="btn btn--outline">
           <span>Speaker Hub (CFP)</span>
         </a>
       </div>
@@ -212,7 +213,7 @@ Error: Ingress route not registered in chapter routing table</code></pre>
     letter-spacing: var(--letter-spacing-wide);
     text-decoration: none;
     box-shadow: var(--shadow-hard-sm);
-    transition: transform 120ms ease-in-out, box-shadow 120ms ease-in-out;
+    transition: transform 120ms ease-in-out;
     user-select: none;
     min-height: 44px;
     box-sizing: border-box;

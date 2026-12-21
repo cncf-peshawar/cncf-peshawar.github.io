@@ -20,7 +20,7 @@
 
 - The browser sends JSON to FormSubmit with `Accept: application/json` and `Content-Type: application/json`.
 - The client bundle contains no API keys, passwords, or tokens.
-- FormSubmit processes each submission, forwards it to the organizer inbox, and may retain it for up to 30 days in a submission archive. See the [FormSubmit documentation](https://formsubmit.co/documentation) and [privacy policy](https://formsubmit.co/privacy).
+- FormSubmit processes each submission, forwards it to the organizer inbox, and may retain it for up to 30 days in a submission archive. See the [FormSubmit documentation](https://formsubmit.co/documentation) and [privacy policy (PDF)](https://formsubmit.co/privacy.pdf).
 
 ---
 

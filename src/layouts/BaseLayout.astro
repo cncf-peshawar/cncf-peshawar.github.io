@@ -9,23 +9,25 @@ import LightLines from '../components/ui/LightLines.astro';
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  structuredData?: object;
 }
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const {
-  title = "Cloud Native Peshawar — Official CNCF Community Group",
-  description = "Compiling the future of Peshawar's tech ecosystem, one container at a time. Empowering engineers, students, and companies with Kubernetes, DevOps, MLOps, and Agentic AI.",
-  image = `${base}/images/og-default.svg`
+  title = 'Cloud Native Peshawar | Official CNCF Community Group',
+  description = 'Join CNCF Peshawar for free cloud native meetups, Kubernetes workshops, and hands-on DevOps labs in Peshawar, Pakistan.',
+  type = 'website',
+  noindex = false,
+  structuredData
 } = Astro.props;
 
 const siteUrl = Astro.site || new URL('https://cncf-peshawar.github.io');
-const canonicalURL = new URL(Astro.url.pathname, siteUrl);
-const imageURL = new URL(image, siteUrl);
-const fullTitle = title.includes("Cloud Native Peshawar") || title.includes("CNCF Peshawar") 
-  ? title 
-  : `${title} | Cloud Native Peshawar`;
+const canonicalURL = new URL(`${Astro.url.pathname.replace(/\/$/, '')}/`, siteUrl);
+const imageURL = new URL(`${base}/images/og-default.png`, siteUrl);
+const imageAlt = 'Cloud Native Peshawar, official CNCF community group in Peshawar, Pakistan';
 ---
 
 <!doctype html>
@@ -36,36 +38,40 @@ const fullTitle = title.includes("Cloud Native Peshawar") || title.includes("CNC
     <link rel="icon" type="image/png" sizes="32x32" href={`${base}/images/favicon-32.png`} />
     <link rel="icon" type="image/png" sizes="64x64" href={`${base}/images/favicon-64.png`} />
     <link rel="apple-touch-icon" sizes="256x256" href={`${base}/images/favicon-256.png`} />
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
+    {noindex && <meta name="robots" content="noindex" />}
     
     <!-- Primary Meta Tags -->
-    <title>{fullTitle}</title>
-    <meta name="title" content={fullTitle} />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f4efea" />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageURL} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Cloud Native Peshawar" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={fullTitle} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={imageURL} />
-
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {structuredData && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />
+    )}
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <Header currentPath={canonicalURL.pathname} />
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <LightLines />
       <slot />
       <button class="light-lines-control" type="button" aria-label="Pause background animation" aria-pressed="false" hidden>
@@ -87,7 +93,12 @@ const fullTitle = title.includes("Cloud Native Peshawar") || title.includes("CNC
     flex-direction: column;
     position: relative;
     isolation: isolate;
-    background: linear-gradient(180deg, #2462f6 0%, #3872d5 100%);
+    background: #2154cd;
+  }
+
+  #main-content:focus-visible {
+    outline-offset: -3px;
+    outline-color: var(--color-frost-white);
   }
 
   :global(#main-content > :not(.home-light-lines, .light-lines-control, .marquee, [data-light-surface])) {
@@ -118,6 +129,8 @@ const fullTitle = title.includes("Cloud Native Peshawar") || title.includes("CNC
 
   :global(#main-content :is(
     .page-hero-title,
+    .page-header__title,
+    .page-header__desc,
     .page-hero__title,
     .page-hero-desc,
     .page-hero__desc,
@@ -125,6 +138,7 @@ const fullTitle = title.includes("Cloud Native Peshawar") || title.includes("CNC
     .eyebrow-text,
     .section-headline,
     .section-subtext,
+    .section-header__title,
     .section-title,
     .member-section-title,
     .post-title,
@@ -174,8 +188,8 @@ const fullTitle = title.includes("Cloud Native Peshawar") || title.includes("CNC
 
   .light-lines-control {
     position: fixed;
-    inset-inline-end: clamp(16px, 3vw, 32px);
-    inset-block-end: 24px;
+    inset-inline-end: max(clamp(16px, 3vw, 32px), env(safe-area-inset-right));
+    inset-block-end: max(24px, env(safe-area-inset-bottom));
     z-index: 100;
     width: 44px;
     height: 44px;
@@ -188,9 +202,10 @@ const fullTitle = title.includes("Cloud Native Peshawar") || title.includes("CNC
     pointer-events: auto;
   }
 
-  .light-lines-control:focus-visible {
-    outline: 3px solid white;
+  :global(#main-content :is(a, button, [tabindex="0"]):focus-visible) {
+    outline: 3px solid var(--color-frost-white);
     outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-charcoal-ink);
   }
 
   .play-icon,

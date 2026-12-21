@@ -80,7 +80,6 @@ const streaks = [
     control.addEventListener('click', () => {
       const paused = background.toggleAttribute('data-paused');
       control.setAttribute('aria-pressed', String(paused));
-      control.setAttribute('aria-label', paused ? 'Resume background animation' : 'Pause background animation');
     });
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -91,7 +90,7 @@ const streaks = [
     const footer = document.querySelector('body > footer');
     if (footer) {
       const footerObserver = new IntersectionObserver(([entry]) => {
-        control.hidden = entry.isIntersecting;
+        control.hidden = entry.isIntersecting && document.activeElement !== control;
       });
       footerObserver.observe(footer);
     }
@@ -136,7 +135,7 @@ const streaks = [
     inset-block-start: 0;
     height: 100%;
     overflow: visible;
-    opacity: 0.9;
+    opacity: 0.10;
   }
 
   @media (max-width: 767px) and (pointer: coarse) {

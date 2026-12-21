@@ -138,7 +138,6 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
       <!-- Step 01 -->
       <div data-reveal-item>
         <div class="support-tile">
-          <div class="support-num support-num--sky">01</div>
           <h3 class="support-title">Abstract & Topic Refinement</h3>
           <p class="support-desc">
             Not sure if your topic is relevant? We will help shape your outline and tailor it to the local engineering audience.
@@ -149,7 +148,6 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
       <!-- Step 02 -->
       <div data-reveal-item>
         <div class="support-tile">
-          <div class="support-num support-num--canary">02</div>
           <h3 class="support-title">Slide Review & Dry Runs</h3>
           <p class="support-desc">
             Schedule a private 30-minute practice run with an organizer to test timing, slide legibility, and demo terminal setups.
@@ -160,7 +158,6 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
       <!-- Step 03 -->
       <div data-reveal-item>
         <div class="support-tile">
-          <div class="support-num support-num--orange">03</div>
           <h3 class="support-title">AV Setup & Live Recording</h3>
           <p class="support-desc">
             We provide HDMI/USB-C connectivity, high-quality audio, and record sessions for YouTube so you have a professional portfolio talk.
@@ -401,7 +398,7 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .format-card {
-      transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+      transition: transform 200ms ease-in-out;
     }
 
     .format-card:hover {
@@ -483,33 +480,12 @@ const regularSpeakers = allSpeakers.filter(s => !s.data.featured);
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    transition: transform 200ms ease-in-out, box-shadow 200ms ease-in-out;
+    transition: transform 200ms ease-in-out;
   }
 
   .support-tile:hover {
     transform: translate(3px, -3px);
     box-shadow: var(--shadow-hard, -6px 6px 0px 0px var(--color-charcoal-ink));
-  }
-
-  .support-num {
-    font-family: var(--font-mono);
-    font-size: clamp(2rem, 4vw, 2.5rem);
-    font-weight: var(--font-weight-bold, 700);
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-    margin-bottom: var(--spacing-10, 10px);
-  }
-
-  .support-num--sky {
-    color: var(--color-sky-crayon);
-  }
-
-  .support-num--canary {
-    color: var(--color-canary-banner);
-  }
-
-  .support-num--orange {
-    color: var(--color-warm-orange);
   }
 
   .support-title {
